@@ -14,7 +14,7 @@
  * Datasets are keyed by stable ID; each stores its own dated versions.
  *
  * @typedef {{options: Options, songData: SongEntry[]}} DatasetVersion
- * @typedef {{name: string, artist: string, versions: Object.<string, DatasetVersion>}} Dataset
+ * @typedef {{name: string, artist: string, assetFolder?: string, versions: Object.<string, DatasetVersion>}} Dataset
  * @type {Object.<string, Dataset>}
  */
 const dataSet = {};
@@ -23,7 +23,7 @@ const dataSet = {};
  * Image root, will be appended to the start of every image URL.
  */
 function getDatasetAssetRoot(dataset) {
-  return `assets/${encodeURIComponent(dataset.artist)}/`;
+  return `assets/${encodeURIComponent(dataset.assetFolder || dataset.artist)}/`;
 }
 
 let imageRoot = "assets/";
