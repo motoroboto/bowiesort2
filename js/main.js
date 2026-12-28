@@ -51,7 +51,13 @@ let finalSongs = [];
 let loading = false;
 let totalMatchs = 0;
 let sorterURL = window.location.host + window.location.pathname;
-let storedSaveType = localStorage.getItem(`${sorterURL}_saveType`);
+let storedSaveType;
+
+try {
+  storedSaveType = localStorage.getItem(`${sorterURL}_saveType`);
+} catch (err) {
+  console.error(`Error reading browser storage: ${err}`);
+}
 
 /** Initialize script. */
 function init() {
@@ -175,10 +181,10 @@ function init() {
   //   document
   //     .querySelector(".starting.load.button > span")
   //     .insertAdjacentText("beforeend", storedSaveType);
-  // document.querySelectorAll(".starting.button").forEach((el) => {
-  //   el.style["grid-row"] = "span 3";
-  //   el.style.display = "block";
-  // });
+  //   document.querySelectorAll(".starting.button").forEach((el) => {
+  //     el.style["grid-row"] = "span 3";
+  //     el.style.display = "block";
+  //   });
   // }
 
   setLatestDataset();
@@ -197,12 +203,7 @@ function start() {
 
   options.forEach((opt) => {
     if ("sub" in opt) {
-      opt.sub.forEach((sub, idx) => {
-        console.log(
-          `cb-${opt.key}-${idx}`,
-          document.getElementById(`cb-${opt.key}-${idx}`),
-        );
-      });
+      opt.sub.forEach((sub, idx) => {});
     }
   });
   options.forEach((opt) => {
@@ -276,10 +277,12 @@ function start() {
     }, optStr);
   optTaken.forEach((val) => {
     if (Array.isArray(val)) {
-      suboptStr += val.reduce((str, val) => {
-        str += val ? "1" : "0";
-        return str;
-      }, "");
+      suboptStr +=
+        "|" +
+        val.reduce((str, val) => {
+          str += val ? "1" : "0";
+          return str;
+        }, "");
     }
   });
   console.log("optTaken", JSON.stringify(optTaken));
@@ -382,10 +385,6 @@ function start() {
       .forEach((el) => (el.style.display = "block"));
 
     console.log("songDataToSort", songDataToSort);
-    console.log(
-      "undefined entries",
-      songDataToSort.filter((song) => song === undefined),
-    );
     console.log("Before display", songDataToSort.length);
     document.querySelector(".card-footer.left").style.display = "block";
     document.querySelector(".card-footer.right").style.display = "block";
@@ -399,10 +398,6 @@ function display() {
   const leftSongIndex = sortedIndexList[leftIndex][leftInnerIndex];
   const rightSongIndex = sortedIndexList[rightIndex][rightInnerIndex];
   const leftSong = songDataToSort[leftSongIndex];
-  console.log("Song Object:", leftSong);
-  console.log("Is this an instrumental:", leftSong.opts.instrumental);
-  console.log("Is this an cover:", leftSong.opts.cover);
-  console.log("Is this an bside:", leftSong.opts.bside);
 
   const rightSong = songDataToSort[rightSongIndex];
 
@@ -440,27 +435,25 @@ function display() {
     rightSong.name,
   );
 
-  if (leftSong.opts.cover) {
-    document.querySelector(".left.cover-dot").style.display = "inline-block";
+  if (leftSong.opts.bside) {
+    document.querySelector(".left.bside.dot").style.display = "inline-block";
   } else {
-    document.querySelector(".left.cover-dot").style.display = "none";
+    document.querySelector(".left.bside.dot").style.display = "none";
   }
-  if (leftSong.opts.instrumental) {
-    document.querySelector(".left.instrumental-dot").style.display =
-      "inline-block";
+  if (leftSong.opts.cover) {
+    document.querySelector(".left.cover.dot").style.display = "inline-block";
   } else {
-    document.querySelector(".left.instrumental-dot").style.display = "none";
+    document.querySelector(".left.cover.dot").style.display = "none";
+  }
+  if (rightSong.opts.bside) {
+    document.querySelector(".right.bside.dot").style.display = "inline-block";
+  } else {
+    document.querySelector(".right.bside.dot").style.display = "none";
   }
   if (rightSong.opts.cover) {
-    document.querySelector(".right.cover-dot").style.display = "inline-block";
+    document.querySelector(".right.cover.dot").style.display = "inline-block";
   } else {
-    document.querySelector(".right.cover-dot").style.display = "none";
-  }
-  if (rightSong.opts.instrumental) {
-    document.querySelector(".right.instrumental-dot").style.display =
-      "inline-block";
-  } else {
-    document.querySelector(".right.instrumental-dot").style.display = "none";
+    document.querySelector(".right.cover.dot").style.display = "none";
   }
 
   /** Autopick if choice has been given. */
@@ -742,8 +735,14 @@ function undo() {
 function saveProgress(saveType) {
   const saveData = generateSavedata();
 
-  localStorage.setItem(`${sorterURL}_saveData`, saveData);
-  localStorage.setItem(`${sorterURL}_saveType`, saveType);
+  try {
+    localStorage.setItem(`${sorterURL}_saveData`, saveData);
+    localStorage.setItem(`${sorterURL}_saveType`, saveType);
+  } catch (err) {
+    console.error(`Error saving progress: ${err}`);
+    alert("Could not save progress in browser storage.");
+    return;
+  }
 
   if (saveType !== "Autosave") {
     const saveURL = `${location.protocol}//${sorterURL}?${saveData}`;
@@ -763,8 +762,15 @@ function saveProgress(saveType) {
  * Load progress from local browser storage.
  */
 function loadProgress() {
-  const saveData = localStorage.getItem(`${sorterURL}_saveData`);
-
+  let saveData;
+  try {
+    saveData = localStorage.getItem(`${sorterURL}_saveData`);
+  } catch (err) {
+    console.error(`Error loading browser storage: ${err}`);
+    alert("Could not load saved progress.");
+    return;
+  }
+  console.log("do we have save data here", saveData);
   if (saveData) decodeQuery(saveData);
 }
 
@@ -773,8 +779,13 @@ function loadProgress() {
  */
 function clearProgress() {
   storedSaveType = "";
-  localStorage.removeItem(`${sorterURL}_saveData`);
-  localStorage.removeItem(`${sorterURL}_saveType`);
+  try {
+    localStorage.removeItem(`${sorterURL}_saveData`);
+    localStorage.removeItem(`${sorterURL}_saveType`);
+  } catch (err) {
+    console.error(`Error clearing browser storage: ${err}`);
+    alert("Could not clear saved progress.");
+  }
 }
 
 function generateImage() {
@@ -851,11 +862,11 @@ function populateOptions() {
   const optList = document.querySelector(".options");
   const optInsert = (name, id, tooltip, checked = true, disabled = false) => {
     return `<input type="checkbox" ${checked ? "checked" : ""} ${disabled ? "disabled" : ""} class="btn-check" id="cb-${id}" autocomplete="off">
-<label class="btn btn-outline-danger" for="cb-${id}" >${name}</label></input>`;
+<label title="${tooltip ? tooltip : name}" class="btn btn-outline-danger" for="cb-${id}" >${name}</label></input>`;
   };
   const optInsertLarge = (name, id, tooltip, checked = true) => {
     return `<div class="large option"><input type="checkbox" ${checked ? "checked" : ""} class="btn-check" id="cbgroup-${id}" autocomplete="off">
-<label class="btn btn-outline-info" for="cbgroup-${id}" >${name}</label></input></div>`;
+<label title="${tooltip ? tooltip : name}" class="btn btn-grouping" for="cbgroup-${id}" >${name}</label></input></div>`;
   };
 
   /** Clear out any previous options. */
@@ -883,8 +894,7 @@ function populateOptions() {
       optList.insertAdjacentHTML("beforeend", "<hr>");
 
       const groupbox = document.getElementById(`cbgroup-${opt.key}`);
-
-      groupbox.parentElement.addEventListener("click", () => {
+      groupbox.parentElement.addEventListener("click", (e) => {
         e.preventDefault();
         opt.sub.forEach((subopt, subindex) => {
           document.getElementById(`cb-${opt.key}-${subindex}`).disabled =
@@ -893,6 +903,7 @@ function populateOptions() {
             document.getElementById(`cb-${opt.key}-${subindex}`).checked = true;
           }
         });
+        console.log(groupbox.checked);
       });
     } else {
       optList.insertAdjacentHTML(
@@ -908,6 +919,8 @@ function populateOptions() {
  * @param {string} queryString
  */
 function decodeQuery(queryString = window.location.search.slice(1)) {
+  console.log("what's the query:", queryString);
+  console.log("what's the window:", window.location.search.slice(1));
   let successfulLoad;
 
   try {
@@ -917,17 +930,26 @@ function decodeQuery(queryString = window.location.search.slice(1)) {
      */
     const decoded =
       LZString.decompressFromEncodedURIComponent(queryString).split("|");
+    console.log(
+      "what's all this then?",
+      LZString.decompressFromEncodedURIComponent(queryString).split("|"),
+    );
     if (!decoded[0]) {
       decoded.splice(0, 1);
       timeError = true;
     }
 
     timestamp = Number(decoded.splice(0, 1)[0]);
+    console.log("timestamp:", timestamp);
     timeTaken = Number(decoded.splice(0, 1)[0]);
+    console.log("timeTaken:", timeTaken);
     choices = decoded.splice(0, 1)[0];
+    console.log("choices:", choices);
 
     const optDecoded = decoded.splice(0, 1)[0];
-    const suboptDecoded = decoded.slice(0);
+    console.log("optDecoded:", optDecoded);
+    const suboptDecoded = decoded;
+    console.log("suboptDecoded:", suboptDecoded);
 
     /**
      * Get latest data set version from before the timestamp.
@@ -954,14 +976,17 @@ function decodeQuery(queryString = window.location.search.slice(1)) {
 
     options = dataSet[currentVersion].options;
     songData = dataSet[currentVersion].songData;
+    console.log("songData:", songData);
 
     /** Populate option list and decode options selected. */
     populateOptions();
 
     let suboptDecodedIndex = 0;
     options.forEach((opt, index) => {
+      console.log("what opts are true?", opt);
+
       if ("sub" in opt) {
-        const optIsTrue = optDecoded[index] === "1";
+        const optIsTrue = optDecoded[index] === "0";
         document.getElementById(`cbgroup-${opt.key}`).checked = optIsTrue;
         opt.sub.forEach((subopt, subindex) => {
           const subIsTrue = optIsTrue
@@ -970,7 +995,7 @@ function decodeQuery(queryString = window.location.search.slice(1)) {
           document.getElementById(`cb-${opt.key}-${subindex}`).checked =
             subIsTrue;
           document.getElementById(`cb-${opt.key}-${subindex}`).disabled =
-            optIsTrue;
+            !optIsTrue;
         });
         suboptDecodedIndex = suboptDecodedIndex + (optIsTrue ? 1 : 0);
       } else {

@@ -205,46 +205,39 @@
   text-align: right;
 }
 
-.left.cover-dot {
+.dot {
   height: 0.5em;
   width: 0.5em;
-  background-color: #ff6e6e;
   border-radius: 50%;
-  display: inline-block;
   position: absolute;
   margin-top: -0.2vw;
-  margin-left: -0.5vw;
 }
 
-.left.instrumental-dot {
-  height: 0.5em;
-  width: 0.5em;
-  background-color: #6effec;
-  border-radius: 50%;
+.left.bside.dot {
   display: inline-block;
-  position: absolute;
-  margin-top: -0.22vw;
-}
-
-.right.cover-dot {
-  height: 0.5em;
-  width: 0.5em;
   background-color: #ff6e6e;
-  border-radius: 50%;
-  position: absolute;
-  display: inline-block;
-  margin-top: -0.2vw;
-  margin-right: -0.5vw;
+  /* margin-left: -0.5vw; */
+  left: 0.5vw;
 }
 
-.right.instrumental-dot {
-  height: 0.5em;
-  width: 0.5em;
-  background-color: #6effec;
-  border-radius: 50%;
+.left.cover.dot {
   display: inline-block;
-  margin-top: -0.2em;
-  margin-right: -0.5em;
+  background-color: #6effec;
+  left: 0.75vw;
+}
+
+.right.bside.dot {
+  display: inline-block;
+  background-color: #ff6e6e;
+  /* margin-right: -0.25vw; */
+  /* padding-right: -0.5vw; */
+  right: 0.5vw;
+}
+
+.right.cover.dot {
+  display: inline-block;
+  background-color: #6effec;
+  right: 0.75vw;
 }
 
 .image-container {
@@ -282,8 +275,22 @@
   font-family: Verdana, Geneva, Tahoma, sans-serif;
 }
 
-.selector {
-  display: none;
+.btn-grouping {
+  --bs-btn-color: #0dcaf0;
+  --bs-btn-border-color: #0dcaf0;
+  --bs-btn-hover-color: #000;
+  --bs-btn-hover-bg: #0dcaf0;
+  --bs-btn-hover-border-color: #0dcaf0;
+  --bs-btn-focus-shadow-rgb: 13, 202, 240;
+  --bs-btn-active-color: #000;
+  --bs-btn-active-bg: #0dcaf0;
+  --bs-btn-active-border-color: #0dcaf0;
+  --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
+  --bs-btn-disabled-color: #0dcaf0;
+  --bs-btn-disabled-bg: transparent;
+  --bs-btn-disabled-border-color: #0dcaf0;
+  --bs-gradient: none;
+  width: 100%;
 }
 
 label {
@@ -332,11 +339,12 @@ label:hover {
 }
 
 #info {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
   margin: 2em auto 3em;
   display: block;
   text-align: center;
   font-size: 0.6875em;
-  width: 80%;
+  width: 70%;
   line-height: 1.2em;
 }
 
@@ -350,5 +358,16 @@ label:hover {
   }
   .options {
     width: 95%;
+  }
+  .dot {
+    margin-top: -1vw;
+  }
+
+  .left.bside.dot {
+    left: 1.5vw;
+  }
+
+  .right.bside.dot {
+    right: vw;
   }
 }

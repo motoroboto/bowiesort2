@@ -1727,7 +1727,6 @@ summary {
   --bs-table-hover-bg: rgba(0, 0, 0, 0.075);
   width: 100%;
   margin-bottom: 1rem;
-  /* color: var(--bs-table-color); */
   vertical-align: top;
   border-color: var(--bs-table-border-color);
 }
@@ -3132,7 +3131,6 @@ fieldset:disabled .btn {
   --bs-btn-disabled-bg: transparent;
   --bs-btn-disabled-border-color: #0dcaf0;
   --bs-gradient: none;
-  width: 100%;
 }
 
 .btn-outline-warning {
