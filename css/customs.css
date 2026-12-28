@@ -207,9 +207,10 @@
 .dots {
   position: absolute;
   bottom: 0.25rem;
-  left: 1rem;
-  right: 1rem;
+  left: max(0.25rem, calc(1rem - 5%));
+  right: max(0.25rem, calc(1rem - 5%));
   height: 0.5em;
+  font-size: clamp(12px, 2.5vw, 16px);
   pointer-events: none;
 }
 
@@ -220,7 +221,7 @@
   position: absolute;
   top: 0;
   visibility: hidden;
-  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+  box-shadow: 0 0.125em 0.25em rgba(0, 0, 0, 0.075);
 }
 
 .left.bonus.dot,
