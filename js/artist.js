@@ -1,3 +1,32 @@
+function fitArtistName() {
+  const title = document.getElementById("artist-name");
+  title.style.fontSize = "";
+  if (!window.matchMedia("(max-width: 600px)").matches) {
+    return;
+  }
+
+  const style = window.getComputedStyle(title);
+  const baseFontSize = parseFloat(style.fontSize);
+  const availableWidth =
+    title.clientWidth -
+    parseFloat(style.paddingLeft) -
+    parseFloat(style.paddingRight);
+  const canvas = fitArtistName.canvas || document.createElement("canvas");
+  fitArtistName.canvas = canvas;
+  const context = canvas.getContext("2d");
+  if (!context) {
+    throw new Error("Unable to measure artist title text");
+  }
+
+  context.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+  const textWidth = context.measureText(title.textContent).width;
+  if (availableWidth > 0 && textWidth > availableWidth) {
+    title.style.fontSize = `${(baseFontSize * availableWidth) / textWidth}px`;
+  }
+}
+
+window.addEventListener("resize", fitArtistName);
+
 function updateArtistName() {
   const dataset = dataSet[currentDatasetId];
   if (!dataset) {
@@ -6,7 +35,15 @@ function updateArtistName() {
 
   const outputElement = document.getElementById("artist-name");
   outputElement.textContent = dataset.artist;
+  fitArtistName();
   document.querySelectorAll("[data-dataset-asset]").forEach((element) => {
+    const fallbackSrc = element.dataset.datasetAssetFallback;
+    element.onerror = fallbackSrc
+      ? () => {
+          element.onerror = null;
+          element.src = fallbackSrc;
+        }
+      : null;
     element.src = `${getDatasetAssetRoot(dataset)}${element.dataset.datasetAsset}`;
   });
   document.title = `${dataset.artist} Song Sorter`;

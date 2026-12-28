@@ -25,13 +25,14 @@
 }
 .title {
   text-align: left;
-  width: 10em;
+  width: max-content;
 }
 
 .nav-text {
   padding: 0 0 0 5%;
   font-size: 4em;
   margin: 0 !important;
+  white-space: nowrap;
 }
 .navbar > img {
   height: 5em;
@@ -349,6 +350,9 @@ label:hover {
 }
 
 @media (max-width: 600px) {
+  .title {
+    width: 10em;
+  }
   .results {
     -webkit-column-count: 2; /* Chrome, Safari, Opera */
     -moz-column-count: 2; /* Firefox */
