@@ -1,6 +1,6 @@
-/** @type {CharData} */
+/** @type {SongData} */
 let songData = []; // Initial songs data set used.
-/** @type {CharData} */
+/** @type {SongData} */
 let songDataToSort = []; // Song data set after filtering.
 /** @type {Options} */
 let options = []; // Initial option set used.
@@ -857,7 +857,7 @@ function generateSavedata() {
  * Expand release-level defaults into the flat records consumed by the sorter.
  *
  * @param {SongEntry[]} entries
- * @returns {CharData}
+ * @returns {SongData}
  */
 function flattenSongData(entries) {
   return entries.flatMap((entry) => {

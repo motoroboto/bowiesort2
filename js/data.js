@@ -2,7 +2,7 @@
  * @typedef {{name: string, key: string, tooltip?: string, checked?: boolean, sub?: {name: string, tooltip?: string, checked?: string}[]}[]} Options
  * @typedef {Object.<string, boolean|string[]>} SongOptions
  * @typedef {{name: string, img: string, opts: SongOptions}} Song
- * @typedef {Song[]} CharData
+ * @typedef {Song[]} SongData
  * @typedef {{name: string, img?: string, opts?: SongOptions}} TrackOverride
  * @typedef {string|TrackOverride} ReleaseTrack
  * @typedef {{album: string, img: string, opts?: SongOptions, tracks: ReleaseTrack[]}} AlbumGroup
