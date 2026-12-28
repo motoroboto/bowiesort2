@@ -389,6 +389,9 @@ body.dark-mode #info a {
 }
 
 @media (max-width: 600px) {
+  #info {
+    width: 100%;
+  }
   .progress {
     width: 90%;
   }
