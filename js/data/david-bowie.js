@@ -1,4 +1,4 @@
-const davidBowieDatasetVersion = "2025-11-30";
+const davidBowieDatasetVersion = "2.0";
 const davidBowieDataset = (dataSet["david-bowie"] = {
   name: "David Bowie Songs",
   artist: "David Bowie",
@@ -91,86 +91,84 @@ davidBowieDataset.versions[davidBowieDatasetVersion].options = [
 
 davidBowieDataset.versions[davidBowieDatasetVersion].songData = [
   {
-    "expanded": "PAT",
-    "tracks": [
+    expanded: "PAT",
+    tracks: [
       {
-        "name": "Liza Jane",
-        "img": "Expanded Releases/lj.jpg",
-        "opts": {
-          "cover": true
-        }
+        name: "Liza Jane",
+        img: "Expanded Releases/lj.jpg",
+        opts: {
+          cover: true,
+        },
       },
       {
-        "name": "Louie, Louie Go Home",
-        "img": "Expanded Releases/lj.jpg",
-        "opts": {
-          "cover": true
-        }
+        name: "Louie, Louie Go Home",
+        img: "Expanded Releases/lj.jpg",
+        opts: {
+          cover: true,
+        },
       },
       {
-        "name": "Baby Loves That Way",
-        "img": "Expanded Releases/bltw.jpg"
+        name: "Baby Loves That Way",
+        img: "Expanded Releases/bltw.jpg",
       },
       {
-        "name": "You've Got A Habit of Leaving",
-        "img": "Expanded Releases/ygahol.jpg"
+        name: "You've Got A Habit of Leaving",
+        img: "Expanded Releases/ygahol.jpg",
       },
       {
-        "name": "I Pity the Fool",
-        "img": "Expanded Releases/iptf.jpg",
-        "opts": {
-          "cover": true
-        }
+        name: "I Pity the Fool",
+        img: "Expanded Releases/iptf.jpg",
+        opts: {
+          cover: true,
+        },
       },
       {
-        "name": "Can't Help Thinking About Me",
-        "img": "Expanded Releases/chtam.jpg"
+        name: "Can't Help Thinking About Me",
+        img: "Expanded Releases/chtam.jpg",
       },
       {
-        "name": "And I Say To Myself",
-        "img": "Expanded Releases/chtam.jpg"
+        name: "And I Say To Myself",
+        img: "Expanded Releases/chtam.jpg",
       },
       {
-        "name": "Do Anything You Say",
-        "img": "Expanded Releases/days.jpg"
+        name: "Do Anything You Say",
+        img: "Expanded Releases/days.jpg",
       },
       {
-        "name": "Good Morning Girl",
-        "img": "Expanded Releases/gmg.jpg"
+        name: "Good Morning Girl",
+        img: "Expanded Releases/gmg.jpg",
       },
       {
-        "name": "I Dig Everyhing",
-        "img": "Expanded Releases/ide.jpg"
+        name: "I Dig Everyhing",
+        img: "Expanded Releases/ide.jpg",
       },
       {
-        "name": "I'm Not Losing Sleep",
-        "img": "Expanded Releases/inls.jpg"
+        name: "I'm Not Losing Sleep",
+        img: "Expanded Releases/inls.jpg",
       },
       {
-        "name": "The London Boys",
-        "img": "Expanded Releases/tlb.jpg"
+        name: "The London Boys",
+        img: "Expanded Releases/tlb.jpg",
       },
       {
-        "name": "Did You Ever Have a Dream",
-        "img": "Expanded Releases/dyehad.jpg"
+        name: "Did You Ever Have a Dream",
+        img: "Expanded Releases/dyehad.jpg",
       },
       {
-        "name": "The Laughing Gnome",
-        "img": "Expanded Releases/gnome.jpg"
+        name: "The Laughing Gnome",
+        img: "Expanded Releases/gnome.jpg",
       },
       {
-        "name": "The Gospel According to Tony Day",
-        "img": "Expanded Releases/gnome.jpg"
-      }
-    ]
+        name: "The Gospel According to Tony Day",
+        img: "Expanded Releases/gnome.jpg",
+      },
+    ],
   },
   {
-    "album": "DB1",
-    "img": "Albums/db1.jpg",
-    "opts": {
-      "expanded": []
-    },
-    "tracks": [
+    album: "DB1",
+    img: "Albums/db1.jpg",
+
+    tracks: [
       "Uncle Arthur",
       "Sell Me A Coat",
       "Rubber Band",
@@ -184,19 +182,17 @@ davidBowieDataset.versions[davidBowieDatasetVersion].songData = [
       "Join the Gang",
       "She's Got Medals",
       "Maid of Bond Street",
-      "Please Mr. Gravedigger"
-    ]
+      "Please Mr. Gravedigger",
+    ],
   },
   {
-    "album": "DB2",
-    "img": "Albums/db1.jpg",
-    "opts": {
-      "expanded": []
-    },
-    "tracks": [
+    album: "DB2",
+    img: "Albums/db1.jpg",
+
+    tracks: [
       {
-        "name": "Space Oddity",
-        "img": "Albums/db2.jpg"
+        name: "Space Oddity",
+        img: "Albums/db2.jpg",
       },
       "Unwashed and Somewhat Slightly Dazed",
       "Letter to Hermione",
@@ -207,20 +203,18 @@ davidBowieDataset.versions[davidBowieDatasetVersion].songData = [
       "God Knows I'm Good",
       "Memory of a Free Festival",
       {
-        "name": "Conversation Piece",
-        "opts": {
-          "bonus": true
-        }
-      }
-    ]
+        name: "Conversation Piece",
+        opts: {
+          bonus: true,
+        },
+      },
+    ],
   },
   {
-    "album": "TMWStW",
-    "img": "Albums/tmwstw.jpg",
-    "opts": {
-      "expanded": []
-    },
-    "tracks": [
+    album: "TMWStW",
+    img: "Albums/tmwstw.jpg",
+
+    tracks: [
       "The Width of A Circle",
       "All the Madmen",
       "Black Country Rock",
@@ -229,16 +223,14 @@ davidBowieDataset.versions[davidBowieDatasetVersion].songData = [
       "Saviour Machine",
       "She Shook Me Cold",
       "The Man Who Sold the World",
-      "The Supermen"
-    ]
+      "The Supermen",
+    ],
   },
   {
-    "album": "HD",
-    "img": "Albums/hd.jpg",
-    "opts": {
-      "expanded": []
-    },
-    "tracks": [
+    album: "HD",
+    img: "Albums/hd.jpg",
+
+    tracks: [
       "Changes",
       "Oh! You Pretty Things",
       "Eight Line Poem",
@@ -246,33 +238,31 @@ davidBowieDataset.versions[davidBowieDatasetVersion].songData = [
       "Kooks",
       "Quicksand",
       {
-        "name": "Fill Your Heart",
-        "opts": {
-          "cover": true
-        }
+        name: "Fill Your Heart",
+        opts: {
+          cover: true,
+        },
       },
       "Andy Warhol",
       "Song For Bob Dylan",
       "Queen Bitch",
-      "The Bewlay Brothers"
-    ]
+      "The Bewlay Brothers",
+    ],
   },
   {
-    "album": "ZS",
-    "img": "Albums/zs.jpg",
-    "opts": {
-      "expanded": []
-    },
-    "tracks": [
+    album: "ZS",
+    img: "Albums/zs.jpg",
+
+    tracks: [
       "Five Years",
       "Soul Love",
       "Moonage Daydream",
       "Starman",
       {
-        "name": "It Ain't Easy",
-        "opts": {
-          "cover": true
-        }
+        name: "It Ain't Easy",
+        opts: {
+          cover: true,
+        },
       },
       "Lady Stardust",
       "Star",
@@ -281,20 +271,18 @@ davidBowieDataset.versions[davidBowieDatasetVersion].songData = [
       "Suffragette City",
       "Rock 'n' Roll Suicide",
       {
-        "name": "Velvet Goldmine",
-        "opts": {
-          "bonus": true
-        }
-      }
-    ]
+        name: "Velvet Goldmine",
+        opts: {
+          bonus: true,
+        },
+      },
+    ],
   },
   {
-    "album": "AS",
-    "img": "Albums/as.jpg",
-    "opts": {
-      "expanded": []
-    },
-    "tracks": [
+    album: "AS",
+    img: "Albums/as.jpg",
+
+    tracks: [
       "Watch That Man",
       "Aladdin Sane (1913-1938-197?)",
       "Drive-In Saturday",
@@ -303,23 +291,22 @@ davidBowieDataset.versions[davidBowieDatasetVersion].songData = [
       "Time",
       "The Prettiest Star",
       {
-        "name": "Let's Spend The Night Together",
-        "opts": {
-          "cover": true
-        }
+        name: "Let's Spend The Night Together",
+        opts: {
+          cover: true,
+        },
       },
       "The Jean Genie",
-      "Lady Grinning Soul"
-    ]
+      "Lady Grinning Soul",
+    ],
   },
   {
-    "album": "PU",
-    "img": "Albums/pinups.jpg",
-    "opts": {
-      "expanded": [],
-      "cover": true
+    album: "PU",
+    img: "Albums/pinups.jpg",
+    opts: {
+      cover: true,
     },
-    "tracks": [
+    tracks: [
       "Rosalyn",
       "Here Comes the Night",
       "I Wish You Would",
@@ -333,26 +320,24 @@ davidBowieDataset.versions[davidBowieDatasetVersion].songData = [
       "Anyway, Anyhow, Anywhere",
       "Where Have All the Good Times Gone",
       {
-        "name": "Growin' Up",
-        "opts": {
-          "bonus": true
-        }
+        name: "Growin' Up",
+        opts: {
+          bonus: true,
+        },
       },
       {
-        "name": "Port of Amsterdam",
-        "opts": {
-          "bonus": true
-        }
-      }
-    ]
+        name: "Port of Amsterdam",
+        opts: {
+          bonus: true,
+        },
+      },
+    ],
   },
   {
-    "album": "DD",
-    "img": "Albums/dd.jpg",
-    "opts": {
-      "expanded": []
-    },
-    "tracks": [
+    album: "DD",
+    img: "Albums/dd.jpg",
+
+    tracks: [
       "Future Legend",
       "Diamond Dogs",
       "Sweet Thing",
@@ -364,79 +349,73 @@ davidBowieDataset.versions[davidBowieDatasetVersion].songData = [
       "1984",
       "Big Brother",
       {
-        "name": "1984/Dodo",
-        "opts": {
-          "bonus": true
-        }
+        name: "1984/Dodo",
+        opts: {
+          bonus: true,
+        },
       },
-      "Chant of the Ever Circling Skeletal Family"
-    ]
+      "Chant of the Ever Circling Skeletal Family",
+    ],
   },
   {
-    "album": "YA",
-    "img": "Albums/ya.jpg",
-    "opts": {
-      "expanded": []
-    },
-    "tracks": [
+    album: "YA",
+    img: "Albums/ya.jpg",
+
+    tracks: [
       "Young Americans",
       "Win",
       "Fascination",
       "Right",
       "Somebody Up There Likes Me",
       {
-        "name": "Across the Universe",
-        "opts": {
-          "cover": true
-        }
+        name: "Across the Universe",
+        opts: {
+          cover: true,
+        },
       },
       "Can You Hear Me",
-      "Fame"
-    ]
+      "Fame",
+    ],
   },
   {
-    "expanded": "Gouster",
-    "img": "Expanded Releases/gouster.jpg",
-    "tracks": [
+    expanded: "Gouster",
+    img: "Expanded Releases/gouster.jpg",
+    tracks: [
       "John, I'm Only Dancing (Again)",
       "It's Gonna Be Me",
       "Who Can I Be Now?",
       "Can You Hear Me (Gouster Version)",
-      "Right (Gouster Version)"
-    ]
+      "Right (Gouster Version)",
+    ],
   },
   {
-    "album": "StS",
-    "img": "Albums/sts.jpg",
-    "opts": {
-      "expanded": []
-    },
-    "tracks": [
+    album: "StS",
+    img: "Albums/sts.jpg",
+
+    tracks: [
       "Station to Station",
       "Golden Years",
       "Word On A Wing",
       "TVC15",
       "Stay",
       {
-        "name": "Wild Is The Wind",
-        "opts": {
-          "cover": true
-        }
-      }
-    ]
+        name: "Wild Is The Wind",
+        opts: {
+          cover: true,
+        },
+      },
+    ],
   },
   {
-    "album": "Low",
-    "img": "Albums/low.jpg",
-    "opts": {
-      "expanded": []
-    },
-    "tracks": [
+    album: "Low",
+    img: "Albums/low.jpg",
+
+    tracks: [
       {
-        "name": "Speed of Life",
-        "opts": {
-          "instrumental": true
-        }
+        name: "Speed of Life",
+        opts: {
+          instrumental: true,
+        },
       },
       "Breaking Glass",
       "What In The World",
@@ -444,89 +423,85 @@ davidBowieDataset.versions[davidBowieDatasetVersion].songData = [
       "Always Crashing In the Same Car",
       "Be My Wife",
       {
-        "name": "A New Career In A New Town",
-        "opts": {
-          "instrumental": true
-        }
+        name: "A New Career In A New Town",
+        opts: {
+          instrumental: true,
+        },
       },
       {
-        "name": "Warszawa",
-        "opts": {
-          "instrumental": true
-        }
+        name: "Warszawa",
+        opts: {
+          instrumental: true,
+        },
       },
       {
-        "name": "Art Decade",
-        "opts": {
-          "instrumental": true
-        }
+        name: "Art Decade",
+        opts: {
+          instrumental: true,
+        },
       },
       {
-        "name": "Weeping Wall",
-        "opts": {
-          "instrumental": true
-        }
+        name: "Weeping Wall",
+        opts: {
+          instrumental: true,
+        },
       },
       {
-        "name": "Subterraneans",
-        "opts": {
-          "instrumental": true
-        }
-      }
-    ]
+        name: "Subterraneans",
+        opts: {
+          instrumental: true,
+        },
+      },
+    ],
   },
   {
-    "album": "Heroes",
-    "img": "Albums/heroes.jpg",
-    "opts": {
-      "expanded": []
-    },
-    "tracks": [
+    album: "Heroes",
+    img: "Albums/heroes.jpg",
+
+    tracks: [
       "Beauty and the Beast",
       "Joe the Lion",
       "''Heroes''",
       "Sons of the Silent Age",
       "Blackout",
       {
-        "name": "V-2 Schneider",
-        "opts": {
-          "instrumental": true
-        }
+        name: "V-2 Schneider",
+        opts: {
+          instrumental: true,
+        },
       },
       {
-        "name": "Sense of Doubt",
-        "opts": {
-          "instrumental": true
-        }
+        name: "Sense of Doubt",
+        opts: {
+          instrumental: true,
+        },
       },
       {
-        "name": "Moss Garden",
-        "opts": {
-          "instrumental": true
-        }
+        name: "Moss Garden",
+        opts: {
+          instrumental: true,
+        },
       },
       {
-        "name": "Neuköln",
-        "opts": {
-          "instrumental": true
-        }
+        name: "Neuköln",
+        opts: {
+          instrumental: true,
+        },
       },
       "The Secret Life of Arabia",
       {
-        "name": "Abdulmajid",
-        "opts": {
-          "bonus": true
-        }
-      }
-    ]
+        name: "Abdulmajid",
+        opts: {
+          bonus: true,
+        },
+      },
+    ],
   },
   {
-    "album": "Lodger",
-    "img": "Albums/lodger.jpg",
-    "opts": {
-      "expanded": []
-    },
-    "tracks": [
+    album: "Lodger",
+    img: "Albums/lodger.jpg",
+
+    tracks: [
       "Fantastic Voyage",
       "African Night Fright",
       "Move On",
@@ -538,20 +513,18 @@ davidBowieDataset.versions[davidBowieDatasetVersion].songData = [
       "Repetition",
       "Red Money",
       {
-        "name": "I Pray, Olé",
-        "opts": {
-          "bonus": true
-        }
-      }
-    ]
+        name: "I Pray, Olé",
+        opts: {
+          bonus: true,
+        },
+      },
+    ],
   },
   {
-    "album": "SMaSC",
-    "img": "Albums/smasc.jpg",
-    "opts": {
-      "expanded": []
-    },
-    "tracks": [
+    album: "SMaSC",
+    img: "Albums/smasc.jpg",
+
+    tracks: [
       "It's No Game (No. 1)",
       "Up The Hill Backwards",
       "Scary Monsters (and Super Creeps)",
@@ -560,173 +533,167 @@ davidBowieDataset.versions[davidBowieDatasetVersion].songData = [
       "Teenage Wildlife",
       "Scream Like A Baby",
       {
-        "name": "Kingdom Come",
-        "opts": {
-          "cover": true
-        }
+        name: "Kingdom Come",
+        opts: {
+          cover: true,
+        },
       },
       "Because You're Young",
       "It's No Game (No. 2)",
       {
-        "name": "Crystal Japan",
-        "opts": {
-          "bonus": true,
-          "instrumental": true
-        }
+        name: "Crystal Japan",
+        opts: {
+          bonus: true,
+          instrumental: true,
+        },
       },
       {
-        "name": "Alabama Song",
-        "opts": {
-          "bonus": true,
-          "cover": true
-        }
-      }
-    ]
+        name: "Alabama Song",
+        opts: {
+          bonus: true,
+          cover: true,
+        },
+      },
+    ],
   },
   {
-    "expanded": "baal",
-    "img": "Expanded Releases/baal.jpg",
-    "tracks": [
+    expanded: "baal",
+    img: "Expanded Releases/baal.jpg",
+    tracks: [
       {
-        "name": "Baal's Hymn",
-        "opts": {
-          "cover": true
-        }
+        name: "Baal's Hymn",
+        opts: {
+          cover: true,
+        },
       },
       {
-        "name": "Remembering Marie A.",
-        "opts": {
-          "cover": true
-        }
+        name: "Remembering Marie A.",
+        opts: {
+          cover: true,
+        },
       },
       {
-        "name": "Ballad of the Adventurers",
-        "opts": {
-          "cover": true
-        }
+        name: "Ballad of the Adventurers",
+        opts: {
+          cover: true,
+        },
       },
       {
-        "name": "The Drowned Girl",
-        "opts": {
-          "cover": true
-        }
+        name: "The Drowned Girl",
+        opts: {
+          cover: true,
+        },
       },
       {
-        "name": "The Dirty Song",
-        "opts": {
-          "cover": true
-        }
-      }
-    ]
+        name: "The Dirty Song",
+        opts: {
+          cover: true,
+        },
+      },
+    ],
   },
   {
-    "album": "Dance",
-    "img": "Albums/dance.jpg",
-    "opts": {
-      "expanded": []
-    },
-    "tracks": [
+    album: "Dance",
+    img: "Albums/dance.jpg",
+
+    tracks: [
       "Modern Love",
       {
-        "name": "China Girl",
-        "opts": {
-          "cover": true
-        }
+        name: "China Girl",
+        opts: {
+          cover: true,
+        },
       },
       "Let's Dance",
       "Without You",
       "Ricochet",
       {
-        "name": "Criminal World",
-        "opts": {
-          "cover": true
-        }
+        name: "Criminal World",
+        opts: {
+          cover: true,
+        },
       },
       "Cat People (Putting Out Fire)",
-      "Shake It"
-    ]
+      "Shake It",
+    ],
   },
   {
-    "album": "Tonight",
-    "img": "Albums/tonight.jpg",
-    "opts": {
-      "expanded": []
-    },
-    "tracks": [
+    album: "Tonight",
+    img: "Albums/tonight.jpg",
+
+    tracks: [
       "Loving the Alien",
       {
-        "name": "Don't Look Down",
-        "opts": {
-          "cover": true
-        }
+        name: "Don't Look Down",
+        opts: {
+          cover: true,
+        },
       },
       {
-        "name": "God Only Knows",
-        "opts": {
-          "cover": true
-        }
+        name: "God Only Knows",
+        opts: {
+          cover: true,
+        },
       },
       "Tonight",
       "Neighborhood Threat",
       "Blue Jean",
       "Tumble and Twirl",
       {
-        "name": "I Keep Forgettin'",
-        "opts": {
-          "cover": true
-        }
+        name: "I Keep Forgettin'",
+        opts: {
+          cover: true,
+        },
       },
       "Dancing With The Big Boys",
       {
-        "name": "This Is Not America",
-        "img": "Albums/tina.jpg",
-        "opts": {
-          "bonus": true
-        }
+        name: "This Is Not America",
+        img: "Albums/tina.jpg",
+        opts: {
+          bonus: true,
+        },
       },
       {
-        "name": "Absolute Beginners",
-        "img": "Albums/ab.jpg",
-        "opts": {
-          "bonus": true
-        }
+        name: "Absolute Beginners",
+        img: "Albums/ab.jpg",
+        opts: {
+          bonus: true,
+        },
       },
       {
-        "name": "That's Motivation",
-        "img": "Albums/ab.jpg",
-        "opts": {
-          "bonus": true
-        }
+        name: "That's Motivation",
+        img: "Albums/ab.jpg",
+        opts: {
+          bonus: true,
+        },
       },
       {
-        "name": "Volare (Nel Blu Dipinto di Blu)",
-        "img": "Albums/ab.jpg",
-        "opts": {
-          "cover": true,
-          "bonus": true
-        }
-      }
-    ]
+        name: "Volare (Nel Blu Dipinto di Blu)",
+        img: "Albums/ab.jpg",
+        opts: {
+          cover: true,
+          bonus: true,
+        },
+      },
+    ],
   },
   {
-    "expanded": "Labyrinth",
-    "img": "Expanded Releases/labyrinth.jpg",
-    "tracks": [
+    expanded: "Labyrinth",
+    img: "Expanded Releases/labyrinth.jpg",
+    tracks: [
       "Opening Titles (Including Underground)",
       "Magic Dance",
       "Chilly Down",
       "As the World Falls Down",
       "Within You",
-      "Underground"
-    ]
+      "Underground",
+    ],
   },
   {
-    "album": "NLMD",
-    "img": "Albums/nlmd.jpg",
-    "opts": {
-      "expanded": []
-    },
-    "tracks": [
+    album: "NLMD",
+    img: "Albums/nlmd.jpg",
+
+    tracks: [
       "Day-In Day-Out",
       "Time Will Crawl",
       "Beat Of Your Drum",
@@ -737,13 +704,13 @@ davidBowieDataset.versions[davidBowieDatasetVersion].songData = [
       "New York's In Love",
       "'87 and Cry",
       "Too Dizzy",
-      "Bang Bang"
-    ]
+      "Bang Bang",
+    ],
   },
   {
-    "expanded": "TM",
-    "img": "Expanded Releases/tm.jpg",
-    "tracks": [
+    expanded: "TM",
+    img: "Expanded Releases/tm.jpg",
+    tracks: [
       "Heaven's In Here",
       "Heaven's In Here",
       "Tin Machine",
@@ -753,31 +720,31 @@ davidBowieDataset.versions[davidBowieDatasetVersion].songData = [
       "Under the God",
       "Amazing",
       {
-        "name": "Working Class Hero",
-        "opts": {
-          "cover": true
-        }
+        name: "Working Class Hero",
+        opts: {
+          cover: true,
+        },
       },
       "Bus Stop",
       "Pretty Thing",
       "Video Crime",
       "Run",
       "Sacrifice Yourself",
-      "Baby Can Dance"
-    ]
+      "Baby Can Dance",
+    ],
   },
   {
-    "expanded": "TMII",
-    "img": "Expanded Releases/tmii.jpg",
-    "tracks": [
+    expanded: "TMII",
+    img: "Expanded Releases/tmii.jpg",
+    tracks: [
       "Baby Universal",
       "One Shot",
       "You Belong in Rock n' Roll",
       {
-        "name": "If There Is Something",
-        "opts": {
-          "cover": true
-        }
+        name: "If There Is Something",
+        opts: {
+          cover: true,
+        },
       },
       "Amlapura",
       "Betty Wrong",
@@ -788,110 +755,104 @@ davidBowieDataset.versions[davidBowieDatasetVersion].songData = [
       "Sorry",
       "Goodbye Mr. Ed",
       {
-        "name": "Hammerhead",
-        "opts": {
-          "instrumental": true
-        }
-      }
-    ]
+        name: "Hammerhead",
+        opts: {
+          instrumental: true,
+        },
+      },
+    ],
   },
   {
-    "album": "BTWN",
-    "img": "Albums/btwn.jpg",
-    "opts": {
-      "expanded": []
-    },
-    "tracks": [
+    album: "BTWN",
+    img: "Albums/btwn.jpg",
+
+    tracks: [
       {
-        "name": "The Wedding",
-        "opts": {
-          "instrumental": true
-        }
+        name: "The Wedding",
+        opts: {
+          instrumental: true,
+        },
       },
       "You've Been Around",
       {
-        "name": "I Feel Free",
-        "opts": {
-          "cover": true
-        }
+        name: "I Feel Free",
+        opts: {
+          cover: true,
+        },
       },
       "Black Tie / White Noise",
       "Jump They Say",
       {
-        "name": "Nite Flights",
-        "opts": {
-          "cover": true
-        }
+        name: "Nite Flights",
+        opts: {
+          cover: true,
+        },
       },
       {
-        "name": "Pallas Athena",
-        "opts": {
-          "instrumental": true
-        }
+        name: "Pallas Athena",
+        opts: {
+          instrumental: true,
+        },
       },
       "Miracle Goodnight",
       {
-        "name": "Don't Let Me Down & Down",
-        "opts": {
-          "cover": true
-        }
+        name: "Don't Let Me Down & Down",
+        opts: {
+          cover: true,
+        },
       },
       {
-        "name": "Looking for Lester",
-        "opts": {
-          "instrumental": true
-        }
+        name: "Looking for Lester",
+        opts: {
+          instrumental: true,
+        },
       },
       {
-        "name": "I Know It's Gonna Happen Someday",
-        "opts": {
-          "cover": true
-        }
+        name: "I Know It's Gonna Happen Someday",
+        opts: {
+          cover: true,
+        },
       },
-      "The Wedding Song"
-    ]
+      "The Wedding Song",
+    ],
   },
   {
-    "album": "TBoS",
-    "img": "Albums/tbos.jpg",
-    "opts": {
-      "expanded": []
-    },
-    "tracks": [
+    album: "TBoS",
+    img: "Albums/tbos.jpg",
+
+    tracks: [
       "Buddha of Suburbia",
       "Sex and the Church",
       {
-        "name": "South Horizon",
-        "opts": {
-          "instrumental": true
-        }
+        name: "South Horizon",
+        opts: {
+          instrumental: true,
+        },
       },
       {
-        "name": "The Mysteries",
-        "opts": {
-          "instrumental": true
-        }
+        name: "The Mysteries",
+        opts: {
+          instrumental: true,
+        },
       },
       "Bleed Like a Craze, Dad",
       "Strangers When We Meet",
       "Dead Against It",
       "Untitled No. 1",
       {
-        "name": "Ian Fish, UK Heir",
-        "opts": {
-          "instrumental": true
-        }
+        name: "Ian Fish, UK Heir",
+        opts: {
+          instrumental: true,
+        },
       },
-      "Buddha of Suburbia (Reprise)"
-    ]
+      "Buddha of Suburbia (Reprise)",
+    ],
   },
   {
-    "album": "Outside",
-    "img": "Albums/outside.jpg",
-    "opts": {
-      "expanded": []
-    },
-    "tracks": [
+    album: "Outside",
+    img: "Albums/outside.jpg",
+
+    tracks: [
       "Leon Takes Us Outside",
       "Outside",
       "The Hearts Filthy Lesson",
@@ -910,16 +871,14 @@ davidBowieDataset.versions[davidBowieDatasetVersion].songData = [
       "I'm Deranged",
       "Thru' These Architect's Eyes",
       "Segue: Nathan Adler Pt. 2",
-      "Strangers When We Meet"
-    ]
+      "Strangers When We Meet",
+    ],
   },
   {
-    "album": "Earthling",
-    "img": "Albums/earthling.jpg",
-    "opts": {
-      "expanded": []
-    },
-    "tracks": [
+    album: "Earthling",
+    img: "Albums/earthling.jpg",
+
+    tracks: [
       "Little Wonder",
       "Looking For Satellites",
       "Battle for Britain (The Letter)",
@@ -930,32 +889,30 @@ davidBowieDataset.versions[davidBowieDatasetVersion].songData = [
       "I'm Afraid of Americans",
       "Law (Earthlings on Fire)",
       {
-        "name": "I'm Afraid of Americans (NIN V1 Mix)",
-        "opts": {
-          "bonus": true
-        }
+        name: "I'm Afraid of Americans (NIN V1 Mix)",
+        opts: {
+          bonus: true,
+        },
       },
       {
-        "name": "Pallas Athena (Tao Jones Index Version)",
-        "opts": {
-          "bonus": true
-        }
+        name: "Pallas Athena (Tao Jones Index Version)",
+        opts: {
+          bonus: true,
+        },
       },
       {
-        "name": "V-2 Schneider (Tao Jones Index Version)",
-        "opts": {
-          "bonus": true
-        }
-      }
-    ]
+        name: "V-2 Schneider (Tao Jones Index Version)",
+        opts: {
+          bonus: true,
+        },
+      },
+    ],
   },
   {
-    "album": "hours",
-    "img": "Albums/hours.jpg",
-    "opts": {
-      "expanded": []
-    },
-    "tracks": [
+    album: "hours",
+    img: "Albums/hours.jpg",
+
+    tracks: [
       "Thursday's Child",
       "Something In The Air",
       "Survive",
@@ -965,18 +922,18 @@ davidBowieDataset.versions[davidBowieDatasetVersion].songData = [
       "The Pretty Things Are Going To Hell",
       "New Angels of Promise",
       {
-        "name": "Brilliant Adventure",
-        "opts": {
-          "instrumental": true
-        }
+        name: "Brilliant Adventure",
+        opts: {
+          instrumental: true,
+        },
       },
-      "The Dreamers"
-    ]
+      "The Dreamers",
+    ],
   },
   {
-    "expanded": "Toy",
-    "img": "Expanded Releases/toy.jpg",
-    "tracks": [
+    expanded: "Toy",
+    img: "Expanded Releases/toy.jpg",
+    tracks: [
       "I Dig Everything",
       "You've Got a Habit of Leaving",
       "The London Boys",
@@ -988,58 +945,54 @@ davidBowieDataset.versions[davidBowieDatasetVersion].songData = [
       "Baby Loves That Way",
       "Can't Help Thinking About Me",
       "Silly Boy Blue",
-      "Toy (Your Turn to Drive)"
-    ]
+      "Toy (Your Turn to Drive)",
+    ],
   },
   {
-    "album": "Heathen",
-    "img": "Albums/heathen.jpg",
-    "opts": {
-      "expanded": []
-    },
-    "tracks": [
+    album: "Heathen",
+    img: "Albums/heathen.jpg",
+
+    tracks: [
       "Sunday",
       {
-        "name": "Cactus",
-        "opts": {
-          "cover": true
-        }
+        name: "Cactus",
+        opts: {
+          cover: true,
+        },
       },
       "Slip Away",
       "Slow Burn",
       "Afraid",
       {
-        "name": "I've Been Waiting For You",
-        "opts": {
-          "cover": true
-        }
+        name: "I've Been Waiting For You",
+        opts: {
+          cover: true,
+        },
       },
       "I Would Be Your Slave",
       {
-        "name": "I Took A Trip On A Gemini Spaceship",
-        "opts": {
-          "cover": true
-        }
+        name: "I Took A Trip On A Gemini Spaceship",
+        opts: {
+          cover: true,
+        },
       },
       "5:15 The Angels Have Gone",
       "Everyone Says 'Hi'",
       "A Better Future",
-      "Heathen (The Rays)"
-    ]
+      "Heathen (The Rays)",
+    ],
   },
   {
-    "album": "Reality",
-    "img": "Albums/reality.jpg",
-    "opts": {
-      "expanded": []
-    },
-    "tracks": [
+    album: "Reality",
+    img: "Albums/reality.jpg",
+
+    tracks: [
       "New Killer Star",
       {
-        "name": "Pablo Picasso",
-        "opts": {
-          "cover": true
-        }
+        name: "Pablo Picasso",
+        opts: {
+          cover: true,
+        },
       },
       "Never Get Old",
       "The Loneliest Guy",
@@ -1048,31 +1001,31 @@ davidBowieDataset.versions[davidBowieDatasetVersion].songData = [
       "Days",
       "Fall Dog Bombs The Moon",
       {
-        "name": "Try Some, Buy Some",
-        "opts": {
-          "cover": true
-        }
+        name: "Try Some, Buy Some",
+        opts: {
+          cover: true,
+        },
       },
       "Reality",
       "Bring Me The Disco King",
       {
-        "name": "Fly",
-        "opts": {
-          "bonus": true
-        }
+        name: "Fly",
+        opts: {
+          bonus: true,
+        },
       },
       {
-        "name": "Queen of all the Tarts (Overture)",
-        "opts": {
-          "bonus": true
-        }
-      }
-    ]
+        name: "Queen of all the Tarts (Overture)",
+        opts: {
+          bonus: true,
+        },
+      },
+    ],
   },
   {
-    "expanded": "NLMD18",
-    "img": "Expanded Releases/nlmd18.jpg",
-    "tracks": [
+    expanded: "NLMD18",
+    img: "Expanded Releases/nlmd18.jpg",
+    tracks: [
       "Day-In Day-Out [2018]",
       "Time Will Crawl [2018]",
       "Beat Of Your Drum [2018]",
@@ -1082,16 +1035,13 @@ davidBowieDataset.versions[davidBowieDatasetVersion].songData = [
       "Shining Star (Makin' My Love) [2018]",
       "New York's In Love [2018]",
       "'87 and Cry [2018]",
-      "Bang Bang [2018]"
-    ]
+      "Bang Bang [2018]",
+    ],
   },
   {
-    "album": "TND",
-    "img": "Albums/tnd.jpg",
-    "opts": {
-      "expanded": []
-    },
-    "tracks": [
+    album: "TND",
+    img: "Albums/tnd.jpg",
+    tracks: [
       "The Next Day",
       "Dirty Boys",
       "The Stars (Are Out Tonight)",
@@ -1105,20 +1055,20 @@ davidBowieDataset.versions[davidBowieDatasetVersion].songData = [
       "How Does The Grass Grow?",
       "(You Will) Set The World On Fire",
       "You Feel So Lonely You Could Die",
-      "Heat"
-    ]
+      "Heat",
+    ],
   },
   {
-    "expanded": "TNDEE",
-    "img": "Expanded Releases/tndee.jpg",
-    "tracks": [
+    expanded: "TNDEE",
+    img: "Expanded Releases/tndee.jpg",
+    tracks: [
       "Atomica",
       "Love Is Lost (Hello Steve Reich Mix by James Murphy for the DFA)",
       {
-        "name": "Plan",
-        "opts": {
-          "instrumental": true
-        }
+        name: "Plan",
+        opts: {
+          instrumental: true,
+        },
       },
       "The Informer",
       "I'd Rather Be High (Venetian Mix)",
@@ -1126,23 +1076,20 @@ davidBowieDataset.versions[davidBowieDatasetVersion].songData = [
       "Born In A UFO",
       "I'll Take You There",
       "God Bless The Girl",
-      "So She"
-    ]
+      "So She",
+    ],
   },
   {
-    "album": "blackstar",
-    "img": "Albums/blackstar.jpg",
-    "opts": {
-      "expanded": []
-    },
-    "tracks": [
+    album: "blackstar",
+    img: "Albums/blackstar.jpg",
+    tracks: [
       "★",
       "'Tis A Pity She Was A Whore",
       "Lazarus",
       "Sue (Or In A Season of Crime)",
       "Girl Loves Me",
       "Dollar Days",
-      "I Can't Give Everything Away"
-    ]
-  }
+      "I Can't Give Everything Away",
+    ],
+  },
 ];

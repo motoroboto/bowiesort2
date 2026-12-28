@@ -1,4 +1,4 @@
-const bruceSpringsteenDatasetVersion = "2026-12-28";
+const bruceSpringsteenDatasetVersion = "0.1";
 const bruceSpringsteenDataset = (dataSet["bruce-springsteen"] = {
   name: "Bruce Springsteen Songs",
   artist: "Bruce Springsteen",
