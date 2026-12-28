@@ -841,6 +841,7 @@ function setLatestDataset() {
   timestamp = 0;
   timeTaken = 0;
   choices = "";
+  timeError = false;
 
   const latestDateIndex = Object.keys(dataSet)
     .map((date) => new Date(date))
@@ -939,12 +940,37 @@ function decodeQuery(queryString = window.location.search.slice(1)) {
       timeError = true;
     }
 
-    timestamp = Number(decoded.splice(0, 1)[0]);
+    let timestampValue = decoded[0];
+    let timeTakenValue;
+    choices = "";
+
+    // Support saves created before timestamp and elapsed time were separated.
+    if (/^\d{14,}$/.test(timestampValue)) {
+      decoded.splice(0, 1);
+      timeTakenValue = timestampValue.slice(13);
+      timestampValue = timestampValue.slice(0, 13);
+      choices = decoded.splice(0, 1)[0] || "";
+    } else {
+      timestampValue = decoded.splice(0, 1)[0];
+      timeTakenValue = decoded.splice(0, 1)[0];
+      choices = decoded.splice(0, 1)[0] || "";
+    }
+
+    if (
+      !/^\d+$/.test(timestampValue) ||
+      !/^\d+$/.test(timeTakenValue)
+    ) {
+      throw new Error("Invalid timestamp data");
+    }
+
+    timestamp = Number(timestampValue);
     console.log("timestamp:", timestamp);
-    timeTaken = Number(decoded.splice(0, 1)[0]);
+    timeTaken = Number(timeTakenValue);
     console.log("timeTaken:", timeTaken);
-    choices = decoded.splice(0, 1)[0];
     console.log("choices:", choices);
+    if (!/^[012]*$/.test(choices)) {
+      throw new Error("Invalid saved choices");
+    }
 
     const optDecoded = decoded.splice(0, 1)[0];
     console.log("optDecoded:", optDecoded);
@@ -986,7 +1012,7 @@ function decodeQuery(queryString = window.location.search.slice(1)) {
       console.log("what opts are true?", opt);
 
       if ("sub" in opt) {
-        const optIsTrue = optDecoded[index] === "0";
+        const optIsTrue = optDecoded[index] === "1";
         document.getElementById(`cbgroup-${opt.key}`).checked = optIsTrue;
         opt.sub.forEach((subopt, subindex) => {
           const subIsTrue = optIsTrue
