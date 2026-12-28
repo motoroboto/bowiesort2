@@ -431,24 +431,38 @@ function display() {
   );
 
   if (leftSong.opts.bonus) {
-    document.querySelector(".left.bonus.dot").style.display = "inline-block";
+    document.querySelector(".left.bonus.dot").style.visibility = "visible";
   } else {
-    document.querySelector(".left.bonus.dot").style.display = "none";
+    document.querySelector(".left.bonus.dot").style.visibility = "hidden";
   }
   if (leftSong.opts.cover) {
-    document.querySelector(".left.cover.dot").style.display = "inline-block";
+    document.querySelector(".left.cover.dot").style.visibility = "visible";
   } else {
-    document.querySelector(".left.cover.dot").style.display = "none";
+    document.querySelector(".left.cover.dot").style.visibility = "hidden";
+  }
+  if (leftSong.opts.instrumental) {
+    document.querySelector(".left.instrumental.dot").style.visibility =
+      "visible";
+  } else {
+    document.querySelector(".left.instrumental.dot").style.visibility =
+      "hidden";
   }
   if (rightSong.opts.bonus) {
-    document.querySelector(".right.bonus.dot").style.display = "inline-block";
+    document.querySelector(".right.bonus.dot").style.visibility = "visible";
   } else {
-    document.querySelector(".right.bonus.dot").style.display = "none";
+    document.querySelector(".right.bonus.dot").style.visibility = "hidden";
   }
   if (rightSong.opts.cover) {
-    document.querySelector(".right.cover.dot").style.display = "inline-block";
+    document.querySelector(".right.cover.dot").style.visibility = "visible";
   } else {
-    document.querySelector(".right.cover.dot").style.display = "none";
+    document.querySelector(".right.cover.dot").style.visibility = "hidden";
+  }
+  if (rightSong.opts.instrumental) {
+    document.querySelector(".right.instrumental.dot").style.visibility =
+      "visible";
+  } else {
+    document.querySelector(".right.instrumental.dot").style.visibility =
+      "hidden";
   }
 
   /** Autopick if choice has been given. */

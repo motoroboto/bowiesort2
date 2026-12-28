@@ -195,12 +195,22 @@
   font-size: 8vw;
 }
 
-.dots.left {
-  text-align: left;
+.sort-card {
+  position: relative;
 }
 
-.dots.right {
-  text-align: right;
+.card-footer.left,
+.card-footer.right {
+  padding-bottom: 0.875rem;
+}
+
+.dots {
+  position: absolute;
+  bottom: 0.25rem;
+  left: 1rem;
+  right: 1rem;
+  height: 0.5em;
+  pointer-events: none;
 }
 
 .dot {
@@ -208,35 +218,49 @@
   width: 0.5em;
   border-radius: 50%;
   position: absolute;
-  margin-top: -0.2vw;
+  top: 0;
+  visibility: hidden;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
 }
 
 .left.bonus.dot,
 .right.bonus.dot {
-  display: inline-block;
   background-color: #ff6e6e;
-}
-
-.left.bonus.dot {
-  left: 0.5vw;
-}
-
-.right.bonus.dot {
-  right: 0.5vw;
 }
 
 .left.cover.dot,
 .right.cover.dot {
-  display: inline-block;
   background-color: #6effec;
 }
 
+.left.instrumental.dot,
+.right.instrumental.dot {
+  background-color: #dc5635;
+}
+
 .left.cover.dot {
-  left: 0.75vw;
+  left: 0;
+}
+
+/* Offset by 90% of the dot diameter to overlap horizontally by 10%. */
+.left.instrumental.dot {
+  left: 0.45em;
+}
+
+.left.bonus.dot {
+  left: 2em;
 }
 
 .right.cover.dot {
-  right: 0.75vw;
+  right: 0;
+}
+
+.right.instrumental.dot {
+  right: 0.45em;
+}
+
+.right.bonus.dot {
+  right: 2em;
 }
 
 .image-container {
@@ -356,16 +380,5 @@ label:hover {
   }
   .options {
     width: 95%;
-  }
-  .dot {
-    margin-top: -1vw;
-  }
-
-  .left.bonus.dot {
-    left: 1.5vw;
-  }
-
-  .right.bonus.dot {
-    right: vw;
   }
 }
