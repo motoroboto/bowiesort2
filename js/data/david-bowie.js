@@ -1,6 +1,7 @@
 const davidBowieDatasetVersion = "2025-11-30";
 const davidBowieDataset = (dataSet["david-bowie"] = {
   name: "David Bowie Songs",
+  artist: "David Bowie",
   versions: { [davidBowieDatasetVersion]: {} },
 });
 
@@ -92,30 +93,80 @@ davidBowieDataset.versions[davidBowieDatasetVersion].songData = [
   {
     "expanded": "PAT",
     "tracks": [
-      { "name": "Liza Jane", "img": "lj.jpg", "opts": { "cover": true } },
+      {
+        "name": "Liza Jane",
+        "img": "Expanded Releases/lj.jpg",
+        "opts": {
+          "cover": true
+        }
+      },
       {
         "name": "Louie, Louie Go Home",
-        "img": "lj.jpg",
-        "opts": { "cover": true }
+        "img": "Expanded Releases/lj.jpg",
+        "opts": {
+          "cover": true
+        }
       },
-      { "name": "Baby Loves That Way", "img": "bltw.jpg" },
-      { "name": "You've Got A Habit of Leaving", "img": "ygahol.jpg" },
-      { "name": "I Pity the Fool", "img": "iptf.jpg", "opts": { "cover": true } },
-      { "name": "Can't Help Thinking About Me", "img": "chtam.jpg" },
-      { "name": "And I Say To Myself", "img": "chtam.jpg" },
-      { "name": "Do Anything You Say", "img": "days.jpg" },
-      { "name": "Good Morning Girl", "img": "gmg.jpg" },
-      { "name": "I Dig Everyhing", "img": "ide.jpg" },
-      { "name": "I'm Not Losing Sleep", "img": "inls.jpg" },
-      { "name": "The London Boys", "img": "tlb.jpg" },
-      { "name": "Did You Ever Have a Dream", "img": "dyehad.jpg" },
-      { "name": "The Laughing Gnome", "img": "gnome.jpg" },
-      { "name": "The Gospel According to Tony Day", "img": "gnome.jpg" }
+      {
+        "name": "Baby Loves That Way",
+        "img": "Expanded Releases/bltw.jpg"
+      },
+      {
+        "name": "You've Got A Habit of Leaving",
+        "img": "Expanded Releases/ygahol.jpg"
+      },
+      {
+        "name": "I Pity the Fool",
+        "img": "Expanded Releases/iptf.jpg",
+        "opts": {
+          "cover": true
+        }
+      },
+      {
+        "name": "Can't Help Thinking About Me",
+        "img": "Expanded Releases/chtam.jpg"
+      },
+      {
+        "name": "And I Say To Myself",
+        "img": "Expanded Releases/chtam.jpg"
+      },
+      {
+        "name": "Do Anything You Say",
+        "img": "Expanded Releases/days.jpg"
+      },
+      {
+        "name": "Good Morning Girl",
+        "img": "Expanded Releases/gmg.jpg"
+      },
+      {
+        "name": "I Dig Everyhing",
+        "img": "Expanded Releases/ide.jpg"
+      },
+      {
+        "name": "I'm Not Losing Sleep",
+        "img": "Expanded Releases/inls.jpg"
+      },
+      {
+        "name": "The London Boys",
+        "img": "Expanded Releases/tlb.jpg"
+      },
+      {
+        "name": "Did You Ever Have a Dream",
+        "img": "Expanded Releases/dyehad.jpg"
+      },
+      {
+        "name": "The Laughing Gnome",
+        "img": "Expanded Releases/gnome.jpg"
+      },
+      {
+        "name": "The Gospel According to Tony Day",
+        "img": "Expanded Releases/gnome.jpg"
+      }
     ]
   },
   {
     "album": "DB1",
-    "img": "db1.jpg",
+    "img": "Albums/db1.jpg",
     "opts": {
       "expanded": []
     },
@@ -138,14 +189,14 @@ davidBowieDataset.versions[davidBowieDatasetVersion].songData = [
   },
   {
     "album": "DB2",
-    "img": "db1.jpg",
+    "img": "Albums/db1.jpg",
     "opts": {
       "expanded": []
     },
     "tracks": [
       {
         "name": "Space Oddity",
-        "img": "db2.jpg"
+        "img": "Albums/db2.jpg"
       },
       "Unwashed and Somewhat Slightly Dazed",
       "Letter to Hermione",
@@ -165,7 +216,7 @@ davidBowieDataset.versions[davidBowieDatasetVersion].songData = [
   },
   {
     "album": "TMWStW",
-    "img": "tmwstw.jpg",
+    "img": "Albums/tmwstw.jpg",
     "opts": {
       "expanded": []
     },
@@ -183,7 +234,7 @@ davidBowieDataset.versions[davidBowieDatasetVersion].songData = [
   },
   {
     "album": "HD",
-    "img": "hd.jpg",
+    "img": "Albums/hd.jpg",
     "opts": {
       "expanded": []
     },
@@ -208,7 +259,7 @@ davidBowieDataset.versions[davidBowieDatasetVersion].songData = [
   },
   {
     "album": "ZS",
-    "img": "zs.jpg",
+    "img": "Albums/zs.jpg",
     "opts": {
       "expanded": []
     },
@@ -239,7 +290,7 @@ davidBowieDataset.versions[davidBowieDatasetVersion].songData = [
   },
   {
     "album": "AS",
-    "img": "as.jpg",
+    "img": "Albums/as.jpg",
     "opts": {
       "expanded": []
     },
@@ -263,7 +314,7 @@ davidBowieDataset.versions[davidBowieDatasetVersion].songData = [
   },
   {
     "album": "PU",
-    "img": "pinups.jpg",
+    "img": "Albums/pinups.jpg",
     "opts": {
       "expanded": [],
       "cover": true
@@ -297,7 +348,7 @@ davidBowieDataset.versions[davidBowieDatasetVersion].songData = [
   },
   {
     "album": "DD",
-    "img": "dd.jpg",
+    "img": "Albums/dd.jpg",
     "opts": {
       "expanded": []
     },
@@ -323,7 +374,7 @@ davidBowieDataset.versions[davidBowieDatasetVersion].songData = [
   },
   {
     "album": "YA",
-    "img": "ya.jpg",
+    "img": "Albums/ya.jpg",
     "opts": {
       "expanded": []
     },
@@ -345,7 +396,7 @@ davidBowieDataset.versions[davidBowieDatasetVersion].songData = [
   },
   {
     "expanded": "Gouster",
-    "img": "gouster.jpg",
+    "img": "Expanded Releases/gouster.jpg",
     "tracks": [
       "John, I'm Only Dancing (Again)",
       "It's Gonna Be Me",
@@ -356,7 +407,7 @@ davidBowieDataset.versions[davidBowieDatasetVersion].songData = [
   },
   {
     "album": "StS",
-    "img": "sts.jpg",
+    "img": "Albums/sts.jpg",
     "opts": {
       "expanded": []
     },
@@ -376,7 +427,7 @@ davidBowieDataset.versions[davidBowieDatasetVersion].songData = [
   },
   {
     "album": "Low",
-    "img": "low.jpg",
+    "img": "Albums/low.jpg",
     "opts": {
       "expanded": []
     },
@@ -426,7 +477,7 @@ davidBowieDataset.versions[davidBowieDatasetVersion].songData = [
   },
   {
     "album": "Heroes",
-    "img": "heroes.jpg",
+    "img": "Albums/heroes.jpg",
     "opts": {
       "expanded": []
     },
@@ -471,7 +522,7 @@ davidBowieDataset.versions[davidBowieDatasetVersion].songData = [
   },
   {
     "album": "Lodger",
-    "img": "lodger.jpg",
+    "img": "Albums/lodger.jpg",
     "opts": {
       "expanded": []
     },
@@ -496,7 +547,7 @@ davidBowieDataset.versions[davidBowieDatasetVersion].songData = [
   },
   {
     "album": "SMaSC",
-    "img": "smasc.jpg",
+    "img": "Albums/smasc.jpg",
     "opts": {
       "expanded": []
     },
@@ -534,7 +585,7 @@ davidBowieDataset.versions[davidBowieDatasetVersion].songData = [
   },
   {
     "expanded": "baal",
-    "img": "baal.jpg",
+    "img": "Expanded Releases/baal.jpg",
     "tracks": [
       {
         "name": "Baal's Hymn",
@@ -570,7 +621,7 @@ davidBowieDataset.versions[davidBowieDatasetVersion].songData = [
   },
   {
     "album": "Dance",
-    "img": "dance.jpg",
+    "img": "Albums/dance.jpg",
     "opts": {
       "expanded": []
     },
@@ -597,7 +648,7 @@ davidBowieDataset.versions[davidBowieDatasetVersion].songData = [
   },
   {
     "album": "Tonight",
-    "img": "tonight.jpg",
+    "img": "Albums/tonight.jpg",
     "opts": {
       "expanded": []
     },
@@ -628,28 +679,28 @@ davidBowieDataset.versions[davidBowieDatasetVersion].songData = [
       "Dancing With The Big Boys",
       {
         "name": "This Is Not America",
-        "img": "tina.jpg",
+        "img": "Albums/tina.jpg",
         "opts": {
           "bonus": true
         }
       },
       {
         "name": "Absolute Beginners",
-        "img": "ab.jpg",
+        "img": "Albums/ab.jpg",
         "opts": {
           "bonus": true
         }
       },
       {
         "name": "That's Motivation",
-        "img": "ab.jpg",
+        "img": "Albums/ab.jpg",
         "opts": {
           "bonus": true
         }
       },
       {
         "name": "Volare (Nel Blu Dipinto di Blu)",
-        "img": "ab.jpg",
+        "img": "Albums/ab.jpg",
         "opts": {
           "cover": true,
           "bonus": true
@@ -659,7 +710,7 @@ davidBowieDataset.versions[davidBowieDatasetVersion].songData = [
   },
   {
     "expanded": "Labyrinth",
-    "img": "labyrinth.jpg",
+    "img": "Expanded Releases/labyrinth.jpg",
     "tracks": [
       "Opening Titles (Including Underground)",
       "Magic Dance",
@@ -671,7 +722,7 @@ davidBowieDataset.versions[davidBowieDatasetVersion].songData = [
   },
   {
     "album": "NLMD",
-    "img": "nlmd.jpg",
+    "img": "Albums/nlmd.jpg",
     "opts": {
       "expanded": []
     },
@@ -691,7 +742,7 @@ davidBowieDataset.versions[davidBowieDatasetVersion].songData = [
   },
   {
     "expanded": "TM",
-    "img": "tm.jpg",
+    "img": "Expanded Releases/tm.jpg",
     "tracks": [
       "Heaven's In Here",
       "Heaven's In Here",
@@ -717,7 +768,7 @@ davidBowieDataset.versions[davidBowieDatasetVersion].songData = [
   },
   {
     "expanded": "TMII",
-    "img": "tmii.jpg",
+    "img": "Expanded Releases/tmii.jpg",
     "tracks": [
       "Baby Universal",
       "One Shot",
@@ -746,7 +797,7 @@ davidBowieDataset.versions[davidBowieDatasetVersion].songData = [
   },
   {
     "album": "BTWN",
-    "img": "btwn.jpg",
+    "img": "Albums/btwn.jpg",
     "opts": {
       "expanded": []
     },
@@ -802,7 +853,7 @@ davidBowieDataset.versions[davidBowieDatasetVersion].songData = [
   },
   {
     "album": "TBoS",
-    "img": "tbos.jpg",
+    "img": "Albums/tbos.jpg",
     "opts": {
       "expanded": []
     },
@@ -836,7 +887,7 @@ davidBowieDataset.versions[davidBowieDatasetVersion].songData = [
   },
   {
     "album": "Outside",
-    "img": "outside.jpg",
+    "img": "Albums/outside.jpg",
     "opts": {
       "expanded": []
     },
@@ -864,7 +915,7 @@ davidBowieDataset.versions[davidBowieDatasetVersion].songData = [
   },
   {
     "album": "Earthling",
-    "img": "earthling.jpg",
+    "img": "Albums/earthling.jpg",
     "opts": {
       "expanded": []
     },
@@ -900,7 +951,7 @@ davidBowieDataset.versions[davidBowieDatasetVersion].songData = [
   },
   {
     "album": "hours",
-    "img": "hours.jpg",
+    "img": "Albums/hours.jpg",
     "opts": {
       "expanded": []
     },
@@ -924,7 +975,7 @@ davidBowieDataset.versions[davidBowieDatasetVersion].songData = [
   },
   {
     "expanded": "Toy",
-    "img": "toy.jpg",
+    "img": "Expanded Releases/toy.jpg",
     "tracks": [
       "I Dig Everything",
       "You've Got a Habit of Leaving",
@@ -942,7 +993,7 @@ davidBowieDataset.versions[davidBowieDatasetVersion].songData = [
   },
   {
     "album": "Heathen",
-    "img": "heathen.jpg",
+    "img": "Albums/heathen.jpg",
     "opts": {
       "expanded": []
     },
@@ -978,7 +1029,7 @@ davidBowieDataset.versions[davidBowieDatasetVersion].songData = [
   },
   {
     "album": "Reality",
-    "img": "reality.jpg",
+    "img": "Albums/reality.jpg",
     "opts": {
       "expanded": []
     },
@@ -1020,7 +1071,7 @@ davidBowieDataset.versions[davidBowieDatasetVersion].songData = [
   },
   {
     "expanded": "NLMD18",
-    "img": "nlmd18.jpg",
+    "img": "Expanded Releases/nlmd18.jpg",
     "tracks": [
       "Day-In Day-Out [2018]",
       "Time Will Crawl [2018]",
@@ -1036,7 +1087,7 @@ davidBowieDataset.versions[davidBowieDatasetVersion].songData = [
   },
   {
     "album": "TND",
-    "img": "tnd.jpg",
+    "img": "Albums/tnd.jpg",
     "opts": {
       "expanded": []
     },
@@ -1059,7 +1110,7 @@ davidBowieDataset.versions[davidBowieDatasetVersion].songData = [
   },
   {
     "expanded": "TNDEE",
-    "img": "tndee.jpg",
+    "img": "Expanded Releases/tndee.jpg",
     "tracks": [
       "Atomica",
       "Love Is Lost (Hello Steve Reich Mix by James Murphy for the DFA)",
@@ -1080,7 +1131,7 @@ davidBowieDataset.versions[davidBowieDatasetVersion].songData = [
   },
   {
     "album": "blackstar",
-    "img": "blackstar.jpg",
+    "img": "Albums/blackstar.jpg",
     "opts": {
       "expanded": []
     },

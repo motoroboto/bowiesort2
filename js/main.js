@@ -182,10 +182,15 @@ function init() {
   //   });
   // }
 
-  setLatestDataset();
+  const queryParams = new URLSearchParams(window.location.search);
+  const requestedDatasetId = queryParams.get("dataset");
+  setLatestDataset(requestedDatasetId || undefined);
 
   /** Decode query string if available. */
-  if (window.location.search.slice(1) !== "") decodeQuery();
+  if (!queryParams.has("dataset") && window.location.search.slice(1) !== "") {
+    decodeQuery();
+  }
+  updateArtistName();
 }
 
 /** Begin sorting. */
@@ -898,6 +903,7 @@ function setLatestDataset(datasetId) {
   if (!dataset || Object.keys(dataset.versions).length === 0) {
     throw new Error(`Unknown dataset: ${datasetId}`);
   }
+  imageRoot = getDatasetAssetRoot(dataset);
   const datasetVersions = Object.keys(dataset.versions);
   currentVersion = datasetVersions.reduce((latestVersion, version) =>
     new Date(version) > new Date(latestVersion) ? version : latestVersion,
@@ -1023,6 +1029,7 @@ function decodeQuery(queryString = window.location.search.slice(1)) {
     }
 
     currentDatasetId = savedDatasetId;
+    imageRoot = getDatasetAssetRoot(savedDataset);
     currentVersion = savedDatasetVersion;
     timeError = timeErrorValue === "1";
     timestamp = Number(timestampValue);

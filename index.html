@@ -19,7 +19,11 @@
 
   <body>
     <div class="header navbar navbar-expand-lg shadow-sm fixed-top" id="header">
-      <img src="assets/header.png" />
+      <img
+        src="assets/David%20Bowie/header.png"
+        data-dataset-asset="header.png"
+        alt="David Bowie"
+      />
       <div class="title">
         <p class="sorter-title">The Sorter</p>
         <p class="h1 nav-text" id="artist-name"></p>
@@ -51,8 +55,11 @@
             class="dropdown-menu dropdown-menu-end"
             aria-labelledby="other-artists"
           >
-            <a class="dropdown-item" href="#">Bruce Springsteen</a>
-            <a class="dropdown-item" href="#">Kate Bush</a>
+            <a class="dropdown-item" href="?dataset=david-bowie">David Bowie</a>
+            <a class="dropdown-item" href="?dataset=bruce-springsteen"
+              >Bruce Springsteen</a
+            >
+            <a class="dropdown-item" href="?dataset=kate-bush">Kate Bush</a>
             <a class="dropdown-item" href="#">Steely Dan</a>
             <a class="dropdown-item" disabled href="#">Sign Up (Coming Soon)</a>
           </div>
@@ -72,7 +79,12 @@
         <div class="col-5">
           <div class="card shadow-sm sort-card">
             <div class="row g-0 image-container">
-              <img src="assets/defaultL.jpg" class="left sort image" />
+              <img
+                src="assets/David%20Bowie/Left.jpg"
+                data-dataset-asset="Left.jpg"
+                class="left sort image"
+                alt="Left song artwork"
+              />
               <div class="card-footer left">
                 <div class="row g-0 left sort text">
                   <p></p>
@@ -98,7 +110,12 @@
         <div class="col-5">
           <div class="card shadow-sm sort-card">
             <div class="row g-0 image-container">
-              <img src="assets/defaultR.jpg" class="right sort image" />
+              <img
+                src="assets/David%20Bowie/Right.jpg"
+                data-dataset-asset="Right.jpg"
+                class="right sort image"
+                alt="Right song artwork"
+              />
               <div class="card-footer right">
                 <div class="row g-0 right sort text">
                   <p></p>
@@ -224,7 +241,10 @@
           options
         </p>
         <p>June 11th: Added Dark Mode Support</p>
-        <p>December 28th: Fixing the save feature</p>
+        <p>
+          December 28th: Fixing the save feature / beginning conversion toward
+          multiple artists
+        </p>
 
         <br />
       </div>
@@ -233,6 +253,8 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/data.js"></script>
   <script src="js/data/david-bowie.js"></script>
+  <script src="js/data/kate-bush.js"></script>
+  <script src="js/data/bruce-springsteen.js"></script>
   <script src="js/html2canvas.min.js"></script>
   <script src="js/lz-string.min.js"></script>
   <script src="js/seedrandom.min.js"></script>
