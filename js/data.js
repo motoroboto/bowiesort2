@@ -1,21 +1,23 @@
 /**
  * @typedef {{name: string, key: string, tooltip?: string, checked?: boolean, sub?: {name: string, tooltip?: string, checked?: string}[]}[]} Options
- * @typedef {{name: string, img: string, opts: Object<string, boolean|number[]}[]} CharData
+ * @typedef {Object.<string, boolean|string[]>} SongOptions
+ * @typedef {{name: string, img: string, opts: SongOptions}} Song
+ * @typedef {Song[]} CharData
+ * @typedef {{name: string, img?: string, opts?: SongOptions}} TrackOverride
+ * @typedef {string|TrackOverride} ReleaseTrack
+ * @typedef {{album: string, img: string, opts?: SongOptions, tracks: ReleaseTrack[]}} AlbumGroup
+ * @typedef {{expanded: string, img?: string, opts?: SongOptions, tracks: ReleaseTrack[]}} ExpandedReleaseGroup
+ * @typedef {Song|AlbumGroup|ExpandedReleaseGroup} SongEntry
  */
 
 /**
- * Data set. Songs will be removed from the sorting array based on selected options, working down the array.
+ * Datasets are keyed by stable ID; each stores its own dated versions.
  *
- * @type {Object.<string, {options: Options, songData: songData}>}
+ * @typedef {{options: Options, songData: SongEntry[]}} DatasetVersion
+ * @typedef {{name: string, versions: Object.<string, DatasetVersion>}} Dataset
+ * @type {Object.<string, Dataset>}
  */
 const dataSet = {};
-
-/**
- * Data set version, in YYYY-MM-DD form.
- *
- * @example '2018-02-20'
- */
-let dataSetVersion = "2026-05-28";
 
 /**
  * Image root, will be appended to the start of every image URL.

@@ -1,22 +1,23 @@
-/** @type {SongData} */
+/** @type {CharData} */
 let songData = []; // Initial songs data set used.
-/** @type {SongData} */
+/** @type {CharData} */
 let songDataToSort = []; // Song data set after filtering.
 /** @type {Options} */
 let options = []; // Initial option set used.
 
+let currentDatasetId = "";
 let currentVersion = ""; // Which version of songData and options are used.
 
 /** @type {(boolean|boolean[])[]} */
 let optTaken = []; // Records which options are set.
 
-/** Save Data. Concatenated into array, joined into string (delimited by '|') and compressed with lz-string. */
-let timestamp = 0; // savedata[0]      (Unix time when sorter was started, used as initial PRNG seed and in dataset selection)
-let timeTaken = 0; // savedata[1]      (Number of ms elapsed when sorter ends, used as end-of-sort flag and in filename generation)
-let choices = ""; // savedata[2]      (String of '0', '1' and '2' that records what sorter choices are made)
-let optStr = ""; // savedata[3]      (String of '0' and '1' that denotes top-level option selection)
-let suboptStr = ""; // savedata[4...n]  (String of '0' and '1' that denotes nested option selection, separated by '|')
-let timeError = false; // Shifts entire savedata array to the right by 1 and adds an empty element at savedata[0] if true.
+/** Save data v2: format, dataset ID/version, timing, choices, and selected options. */
+let timestamp = 0;
+let timeTaken = 0;
+let choices = "";
+let optStr = "";
+let suboptStr = "";
+let timeError = false;
 
 /** Intermediate sorter data. */
 let sortedIndexList = [];
@@ -51,13 +52,7 @@ let finalSongs = [];
 let loading = false;
 let totalMatchs = 0;
 let sorterURL = window.location.host + window.location.pathname;
-let storedSaveType;
-
-try {
-  storedSaveType = localStorage.getItem(`${sorterURL}_saveType`);
-} catch (err) {
-  console.error(`Error reading browser storage: ${err}`);
-}
+let storedSaveType = "";
 
 /** Initialize script. */
 function init() {
@@ -261,7 +256,7 @@ function start() {
 
   console.log("After filter", songDataToSort.length);
 
-  // Exclusions (b-sdies etc) still apply on top
+  // Track exclusions, such as bonus tracks and covers, apply on top.
   excludeSets.forEach((excludeFn) => {
     songDataToSort = songDataToSort.filter(excludeFn);
   });
@@ -435,20 +430,20 @@ function display() {
     rightSong.name,
   );
 
-  if (leftSong.opts.bside) {
-    document.querySelector(".left.bside.dot").style.display = "inline-block";
+  if (leftSong.opts.bonus) {
+    document.querySelector(".left.bonus.dot").style.display = "inline-block";
   } else {
-    document.querySelector(".left.bside.dot").style.display = "none";
+    document.querySelector(".left.bonus.dot").style.display = "none";
   }
   if (leftSong.opts.cover) {
     document.querySelector(".left.cover.dot").style.display = "inline-block";
   } else {
     document.querySelector(".left.cover.dot").style.display = "none";
   }
-  if (rightSong.opts.bside) {
-    document.querySelector(".right.bside.dot").style.display = "inline-block";
+  if (rightSong.opts.bonus) {
+    document.querySelector(".right.bonus.dot").style.display = "inline-block";
   } else {
-    document.querySelector(".right.bside.dot").style.display = "none";
+    document.querySelector(".right.bonus.dot").style.display = "none";
   }
   if (rightSong.opts.cover) {
     document.querySelector(".right.cover.dot").style.display = "inline-block";
@@ -736,8 +731,8 @@ function saveProgress(saveType) {
   const saveData = generateSavedata();
 
   try {
-    localStorage.setItem(`${sorterURL}_saveData`, saveData);
-    localStorage.setItem(`${sorterURL}_saveType`, saveType);
+    localStorage.setItem(getSaveStorageKey("saveData"), saveData);
+    localStorage.setItem(getSaveStorageKey("saveType"), saveType);
   } catch (err) {
     console.error(`Error saving progress: ${err}`);
     alert("Could not save progress in browser storage.");
@@ -764,7 +759,7 @@ function saveProgress(saveType) {
 function loadProgress() {
   let saveData;
   try {
-    saveData = localStorage.getItem(`${sorterURL}_saveData`);
+    saveData = localStorage.getItem(getSaveStorageKey("saveData"));
   } catch (err) {
     console.error(`Error loading browser storage: ${err}`);
     alert("Could not load saved progress.");
@@ -780,12 +775,16 @@ function loadProgress() {
 function clearProgress() {
   storedSaveType = "";
   try {
-    localStorage.removeItem(`${sorterURL}_saveData`);
-    localStorage.removeItem(`${sorterURL}_saveType`);
+    localStorage.removeItem(getSaveStorageKey("saveData"));
+    localStorage.removeItem(getSaveStorageKey("saveType"));
   } catch (err) {
     console.error(`Error clearing browser storage: ${err}`);
     alert("Could not clear saved progress.");
   }
+}
+
+function getSaveStorageKey(key) {
+  return `${sorterURL}_${currentDatasetId}_${key}`;
 }
 
 function generateImage() {
@@ -831,31 +830,75 @@ function generateTextList() {
 }
 
 function generateSavedata() {
-  const saveData = `${timeError ? "|" : ""}${timestamp}|${timeTaken}|${choices}|${optStr}${suboptStr}`;
+  const saveData = `2|${currentDatasetId}|${currentVersion}|${timeError ? "1" : "0"}|${timestamp}|${timeTaken}|${choices}|${optStr}${suboptStr}`;
   return LZString.compressToEncodedURIComponent(saveData);
 }
 
-/** Retrieve latest song data and options from dataset. */
-function setLatestDataset() {
+/**
+ * Expand release-level defaults into the flat records consumed by the sorter.
+ *
+ * @param {SongEntry[]} entries
+ * @returns {CharData}
+ */
+function flattenSongData(entries) {
+  return entries.flatMap((entry) => {
+    if (!("tracks" in entry)) return [entry];
+
+    const inheritedOptions =
+      "album" in entry
+        ? { ...entry.opts, albums: [entry.album] }
+        : { ...entry.opts, albums: [], expanded: [entry.expanded] };
+
+    return entry.tracks.map((track) => {
+      const trackData = typeof track === "string" ? { name: track } : track;
+      const img = trackData.img ?? entry.img;
+      if (!img) {
+        throw new Error(`Missing artwork for track: ${trackData.name}`);
+      }
+
+      return {
+        name: trackData.name,
+        img,
+        opts: {
+          ...inheritedOptions,
+          ...trackData.opts,
+        },
+      };
+    });
+  });
+}
+
+/** Retrieve latest song data and options from a dataset. */
+function setLatestDataset(datasetId) {
+  if (!datasetId) {
+    datasetId = Object.keys(dataSet)[0];
+  }
+
   /** Set some defaults. */
   timestamp = 0;
   timeTaken = 0;
   choices = "";
   timeError = false;
 
-  const latestDateIndex = Object.keys(dataSet)
-    .map((date) => new Date(date))
-    .reduce((latestDateIndex, currentDate, currentIndex, array) => {
-      return currentDate > array[latestDateIndex]
-        ? currentIndex
-        : latestDateIndex;
-    }, 0);
-  currentVersion = Object.keys(dataSet)[latestDateIndex];
+  const dataset = dataSet[datasetId];
+  if (!dataset || Object.keys(dataset.versions).length === 0) {
+    throw new Error(`Unknown dataset: ${datasetId}`);
+  }
+  const datasetVersions = Object.keys(dataset.versions);
+  currentVersion = datasetVersions.reduce((latestVersion, version) =>
+    new Date(version) > new Date(latestVersion) ? version : latestVersion,
+  );
+  currentDatasetId = datasetId;
 
-  songData = dataSet[currentVersion].songData;
-  options = dataSet[currentVersion].options;
+  songData = flattenSongData(dataset.versions[currentVersion].songData);
+  options = dataset.versions[currentVersion].options;
 
   populateOptions();
+  try {
+    storedSaveType = localStorage.getItem(getSaveStorageKey("saveType")) || "";
+  } catch (err) {
+    console.error(`Error reading browser storage: ${err}`);
+  }
 }
 
 /** Populate option list. */
@@ -929,80 +972,51 @@ function decodeQuery(queryString = window.location.search.slice(1)) {
      * Retrieve data from compressed string.
      * @type {string[]}
      */
-    const decoded =
-      LZString.decompressFromEncodedURIComponent(queryString).split("|");
-    console.log(
-      "what's all this then?",
-      LZString.decompressFromEncodedURIComponent(queryString).split("|"),
-    );
-    if (!decoded[0]) {
-      decoded.splice(0, 1);
-      timeError = true;
+    const decoded = LZString.decompressFromEncodedURIComponent(queryString);
+    if (!decoded) {
+      throw new Error("Save data could not be decompressed");
     }
 
-    let timestampValue = decoded[0];
-    let timeTakenValue;
-    choices = "";
+    const [
+      formatVersion,
+      savedDatasetId,
+      savedDatasetVersion,
+      timeErrorValue,
+      timestampValue,
+      timeTakenValue,
+      savedChoices,
+      optDecoded,
+      ...suboptDecoded
+    ] = decoded.split("|");
+    const savedDataset = dataSet[savedDatasetId];
+    const savedVersion = savedDataset?.versions[savedDatasetVersion];
 
-    // Support saves created before timestamp and elapsed time were separated.
-    if (/^\d{14,}$/.test(timestampValue)) {
-      decoded.splice(0, 1);
-      timeTakenValue = timestampValue.slice(13);
-      timestampValue = timestampValue.slice(0, 13);
-      choices = decoded.splice(0, 1)[0] || "";
-    } else {
-      timestampValue = decoded.splice(0, 1)[0];
-      timeTakenValue = decoded.splice(0, 1)[0];
-      choices = decoded.splice(0, 1)[0] || "";
+    if (formatVersion !== "2") {
+      throw new Error("Unsupported save data version");
     }
-
+    if (!savedVersion) {
+      throw new Error(`Unknown dataset: ${savedDatasetId}`);
+    }
     if (
+      !/^[01]$/.test(timeErrorValue) ||
       !/^\d+$/.test(timestampValue) ||
       !/^\d+$/.test(timeTakenValue)
     ) {
       throw new Error("Invalid timestamp data");
     }
+    if (!/^[012]*$/.test(savedChoices) || !/^[01]+$/.test(optDecoded)) {
+      throw new Error("Invalid saved sorter choices");
+    }
 
+    currentDatasetId = savedDatasetId;
+    currentVersion = savedDatasetVersion;
+    timeError = timeErrorValue === "1";
     timestamp = Number(timestampValue);
-    console.log("timestamp:", timestamp);
     timeTaken = Number(timeTakenValue);
-    console.log("timeTaken:", timeTaken);
-    console.log("choices:", choices);
-    if (!/^[012]*$/.test(choices)) {
-      throw new Error("Invalid saved choices");
-    }
+    choices = savedChoices;
 
-    const optDecoded = decoded.splice(0, 1)[0];
-    console.log("optDecoded:", optDecoded);
-    const suboptDecoded = decoded;
-    console.log("suboptDecoded:", suboptDecoded);
-
-    /**
-     * Get latest data set version from before the timestamp.
-     * If timestamp is before or after any of the datasets, get the closest one.
-     * If timestamp is between any of the datasets, get the one in the past, but if timeError is set, get the one in the future.
-     */
-    const seedDate = { str: timestamp, val: new Date(timestamp) };
-    const dateMap = Object.keys(dataSet).map((date) => {
-      return { str: date, val: new Date(date) };
-    });
-    const beforeDateIndex = dateMap.reduce((prevIndex, currDate, currIndex) => {
-      return currDate.val < seedDate.val ? currIndex : prevIndex;
-    }, -1);
-    const afterDateIndex = dateMap.findIndex((date) => date.val > seedDate.val);
-
-    if (beforeDateIndex === -1) {
-      currentVersion = dateMap[afterDateIndex].str;
-    } else if (afterDateIndex === -1) {
-      currentVersion = dateMap[beforeDateIndex].str;
-    } else {
-      currentVersion =
-        dateMap[timeError ? afterDateIndex : beforeDateIndex].str;
-    }
-
-    options = dataSet[currentVersion].options;
-    songData = dataSet[currentVersion].songData;
-    console.log("songData:", songData);
+    options = savedVersion.options;
+    songData = flattenSongData(savedVersion.songData);
 
     /** Populate option list and decode options selected. */
     populateOptions();
