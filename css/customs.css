@@ -375,6 +375,15 @@ label:hover {
   line-height: 1.2em;
 }
 
+body.dark-mode #info {
+  background-color: var(--bs-body-bg-dark);
+  color: #fff;
+}
+
+body.dark-mode #info a {
+  color: #9ec5fe;
+}
+
 #info > p {
   margin: 0 !important;
 }
