@@ -866,7 +866,13 @@ function flattenSongData(entries) {
     const inheritedOptions =
       "album" in entry
         ? { ...entry.opts, albums: [entry.album] }
-        : { ...entry.opts, albums: [], expanded: [entry.expanded] };
+        : {
+            ...entry.opts,
+            albums: [],
+            expanded: Array.isArray(entry.expanded)
+              ? entry.expanded
+              : [entry.expanded],
+          };
 
     return entry.tracks.map((track) => {
       const trackData = typeof track === "string" ? { name: track } : track;
