@@ -187,7 +187,7 @@ davidBowieDataset.versions[davidBowieDatasetVersion].songData = [
   },
   {
     album: "DB2",
-    img: "Albums/db1.jpg",
+    img: "Albums/db2.jpg",
 
     tracks: [
       {

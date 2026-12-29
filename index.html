@@ -15,9 +15,18 @@
     <link rel="stylesheet" type="text/css" href="css/reset.css" />
     <link rel="stylesheet" type="text/css" href="css/customs.css" />
     <link rel="stylesheet" type="text/css" href="css/styles.css" />
+    <link rel="stylesheet" type="text/css" href="css/overlay.css" />
   </head>
 
   <body>
+    <div id="myInfo" class="overlay">
+      <a href="javascript:void(0)" class="closebtn" onclick="closeInfo()"
+        >&times;</a
+      >
+      <div class="overlay-content">
+        <p>Here is some info about how the site works</p>
+      </div>
+    </div>
     <div class="header navbar navbar-expand-lg shadow-sm fixed-top" id="header">
       <img
         src="assets/David%20Bowie/header.png"
@@ -29,52 +38,216 @@
         <p class="sorter-title">The Sorter</p>
         <p class="h1 nav-text" id="artist-name"></p>
       </div>
-      <div class="nav-buttons">
+      <div class="nav-buttons" id="nav-buttons">
         <button
           type="button"
-          class="btn btn-outline-secondary nav-button"
-          onclick="darkMode()"
+          class="btn btn-outline-secondary nav-button mobile-menu-toggle"
+          id="mobile-menu-toggle"
+          aria-controls="nav-actions"
+          aria-expanded="false"
+          aria-label="Open menu"
+          title="Menu"
         >
-          <img
-            src="assets/icons/light.svg"
-            alt="light/dark mode"
-            id="light-icon"
-          />
+          <svg
+            width="1.75em"
+            height="1.75em"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M2 3.5h12M2 8h12M2 12.5h12" />
+          </svg>
         </button>
-        <div class="dropdown">
+        <div class="nav-actions" id="nav-actions">
           <button
             type="button"
-            class="btn btn-outline-secondary nav-button dropdown-toggle"
-            id="other-artists"
-            data-bs-toggle="dropdown"
-            aria-expanded="false"
-            tooltip="Other Artists"
+            class="btn btn-outline-secondary nav-button"
+            onclick="darkMode()"
           >
-            <img src="assets/icons/artist-list.svg" alt="artists" />
+            <img
+              src="assets/icons/light.svg"
+              alt="light/dark mode"
+              id="light-icon"
+            />
           </button>
-          <div
-            class="dropdown-menu dropdown-menu-end"
-            aria-labelledby="other-artists"
-          >
-            <a class="dropdown-item" href="?dataset=david-bowie">David Bowie</a>
-            <a class="dropdown-item" href="?dataset=bruce-springsteen"
-              >Bruce Springsteen</a
+          <div class="dropdown account-dropdown">
+            <button
+              type="button"
+              class="btn btn-outline-secondary nav-button dropdown-toggle"
+              id="account-menu-toggle"
+              data-bs-toggle="dropdown"
+              data-bs-auto-close="outside"
+              data-bs-display="static"
+              aria-expanded="false"
+              aria-label="Account and remote saves"
+              title="Account and remote saves"
             >
-            <a class="dropdown-item" href="?dataset=kate-bush">Kate Bush</a>
-            <a class="dropdown-item" href="?dataset=steely-dan">Steely Dan</a>
-            <a class="dropdown-item" href="?dataset=rem">R.E.M.</a>
-            <a class="dropdown-item" href="?dataset=prince">Prince</a>
-            <a class="dropdown-item" href="?dataset=talking-heads"
-              >The Talking Heads</a
+              <img src="assets/icons/account.svg" alt="account" />
+            </button>
+            <div
+              class="dropdown-menu dropdown-menu-end account-menu"
+              aria-labelledby="account-menu-toggle"
             >
-            <a class="dropdown-item" href="?dataset=nine-inch-nails"
-              >Nine Inch Nails</a
-            >
-            <a class="dropdown-item" href="?dataset=parliament-funkadelic"
-              >Parliament/Funkadelic</a
-            >
-            <a class="dropdown-item" disabled href="#">Sign Up (Coming Soon)</a>
+              <div class="account-menu-content">
+                <p id="account-status" role="status" aria-live="polite">
+                  Signed-out saves continue to use this browser.
+                </p>
+                <form id="account-auth-form">
+                  <label for="account-email">Email</label>
+                  <input
+                    id="account-email"
+                    type="email"
+                    autocomplete="email"
+                    required
+                  />
+                  <label for="account-password">Password</label>
+                  <input
+                    id="account-password"
+                    type="password"
+                    autocomplete="current-password"
+                    required
+                  />
+                  <div class="account-actions">
+                    <button class="btn btn-outline-danger" type="submit">
+                      Log In
+                    </button>
+                    <button
+                      class="btn btn-outline-danger"
+                      id="account-signup"
+                      type="button"
+                    >
+                      Create Account
+                    </button>
+                  </div>
+                </form>
+                <div id="account-session" hidden>
+                  <div class="account-user-row">
+                    <span
+                      >Signed in as <strong id="account-user"></strong
+                    ></span>
+                    <button
+                      class="btn btn-outline-secondary"
+                      id="account-signout"
+                      type="button"
+                    >
+                      Log Out
+                    </button>
+                  </div>
+                  <label for="remote-save-title">Save name</label>
+                  <input
+                    id="remote-save-title"
+                    type="text"
+                    maxlength="120"
+                    placeholder="Give this sort a name"
+                  />
+                  <div class="account-actions">
+                    <button
+                      class="btn btn-outline-danger"
+                      id="remote-save-new"
+                      type="button"
+                      disabled
+                    >
+                      Save as New
+                    </button>
+                    <button
+                      class="btn btn-outline-danger"
+                      id="remote-save-update"
+                      type="button"
+                      disabled
+                    >
+                      Update Selected
+                    </button>
+                  </div>
+                  <label for="remote-save-list">Your saved sorts</label>
+                  <select id="remote-save-list">
+                    <option value="">No saves loaded</option>
+                  </select>
+                  <div class="account-actions">
+                    <button
+                      class="btn btn-outline-secondary"
+                      id="remote-save-load"
+                      type="button"
+                      disabled
+                    >
+                      Load
+                    </button>
+                    <button
+                      class="btn btn-outline-secondary"
+                      id="remote-save-rename"
+                      type="button"
+                      disabled
+                    >
+                      Rename
+                    </button>
+                    <button
+                      class="btn btn-outline-secondary"
+                      id="remote-save-delete"
+                      type="button"
+                      disabled
+                    >
+                      Delete
+                    </button>
+                    <button
+                      class="btn btn-outline-secondary"
+                      id="remote-save-refresh"
+                      type="button"
+                    >
+                      Refresh List
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
+          <div class="dropdown">
+            <button
+              type="button"
+              class="btn btn-outline-secondary nav-button dropdown-toggle"
+              id="other-artists"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+              tooltip="Other Artists"
+            >
+              <img src="assets/icons/artist-list.svg" alt="artists" />
+            </button>
+            <div
+              class="dropdown-menu dropdown-menu-end"
+              aria-labelledby="other-artists"
+            >
+              <a class="dropdown-item" href="?dataset=david-bowie"
+                >David Bowie</a
+              >
+              <a class="dropdown-item" href="?dataset=bruce-springsteen"
+                >Bruce Springsteen</a
+              >
+              <a class="dropdown-item" href="?dataset=kate-bush">Kate Bush</a>
+              <a class="dropdown-item" href="?dataset=steely-dan">Steely Dan</a>
+              <a class="dropdown-item" href="?dataset=rem">R.E.M.</a>
+              <a class="dropdown-item" href="?dataset=prince">Prince</a>
+              <a class="dropdown-item" href="?dataset=talking-heads"
+                >The Talking Heads</a
+              >
+              <a class="dropdown-item" href="?dataset=nine-inch-nails"
+                >Nine Inch Nails</a
+              >
+              <a class="dropdown-item" href="?dataset=parliament-funkadelic"
+                >Parliament/Funkadelic</a
+              >
+              <a class="dropdown-item" disabled href="#"
+                >Sign Up (Coming Soon)</a
+              >
+            </div>
+          </div>
+          <button
+            type="button"
+            class="btn btn-outline-secondary nav-button info-button"
+            onclick="openInfo()"
+          >
+            <img src="assets/icons/info.svg" alt="info button" id="info-icon" />
+          </button>
         </div>
       </div>
     </div>
@@ -145,6 +318,22 @@
         </div>
       </div>
 
+      <div class="row sort-mode-row">
+        <div class="sort-mode-switch">
+          <span>Song mode</span>
+          <div class="form-check form-switch">
+            <input
+              class="form-check-input"
+              id="album-mode-toggle"
+              type="checkbox"
+              role="switch"
+              aria-label="Album mode"
+            />
+          </div>
+          <label for="album-mode-toggle">Album mode</label>
+        </div>
+      </div>
+
       <div class="row" id="start-buttons">
         <div class="btn-group">
           <button class="btn btn-danger" id="start-button">
@@ -191,6 +380,12 @@
       </div>
       <div class="results">
         <table class="table table-sm">
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Song</th>
+            </tr>
+          </thead>
           <tbody></tbody>
         </table>
         <br />
@@ -214,12 +409,12 @@
           >
         </p>
         <p>
-          Click on the song you like better from the two, or tie them if you
-          like them equally or don't know them.
+          Choose the item you prefer from each pair, or tie them if you like
+          them equally or don't know them.
         </p>
         <p>
-          Depending on how many releases you pick, you're likely to have over
-          1000 matches, so be prepared to spend a while sorting.
+          The number of comparisons depends on what you include; larger sorts
+          can take a while.
         </p>
 
         <br /><br />
@@ -260,12 +455,17 @@
           multiple artists
         </p>
         <p>December 28th Part 2: Kate Bush should be live now.</p>
+        <p>
+          December 29th: All kinds of updates and fixes. you can create accounts
+          now, and there's an album mode
+        </p>
 
         <br />
       </div>
     </div>
   </body>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/data.js"></script>
   <script src="js/data/david-bowie.js"></script>
   <script src="js/data/kate-bush.js"></script>
@@ -279,8 +479,11 @@
   <script src="js/html2canvas.min.js"></script>
   <script src="js/lz-string.min.js"></script>
   <script src="js/seedrandom.min.js"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/remote-saves.js"></script>
   <script src="js/main.js"></script>
   <script src="js/getFontSize.js"></script>
   <script src="js/artist.js"></script>
   <script src="js/darkmode.js"></script>
+  <script src="js/info.js"></script>
 </html>

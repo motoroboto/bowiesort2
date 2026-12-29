@@ -47,7 +47,7 @@ steelyDanDataset.versions[steelyDanDatasetVersion].options = [
 steelyDanDataset.versions[steelyDanDatasetVersion].songData = [
   {
     album: "CBAT",
-    img: "Albums/temp.gif",
+    img: "Albums/cbat.jpg",
     tracks: [
       "Do It Again",
       "Dirty Work",
@@ -63,7 +63,7 @@ steelyDanDataset.versions[steelyDanDatasetVersion].songData = [
   },
   {
     album: "CTE",
-    img: "Albums/temp.gif",
+    img: "Albums/cte.jpg",
     tracks: [
       "Bodhisattva",
       "Razor Boy",
@@ -77,7 +77,7 @@ steelyDanDataset.versions[steelyDanDatasetVersion].songData = [
   },
   {
     album: "PL",
-    img: "Albums/temp.gif",
+    img: "Albums/pl.jpg",
     tracks: [
       "Rikki Don't Lose That Number",
       "Night by Night",
@@ -94,7 +94,7 @@ steelyDanDataset.versions[steelyDanDatasetVersion].songData = [
   },
   {
     album: "KL",
-    img: "Albums/temp.gif",
+    img: "Albums/kl.jpg",
     tracks: [
       "Black Friday",
       "Bad Sneakers",
@@ -110,7 +110,7 @@ steelyDanDataset.versions[steelyDanDatasetVersion].songData = [
   },
   {
     album: "TRS",
-    img: "Albums/temp.gif",
+    img: "Albums/trs.jpg",
     tracks: [
       "Kid Charlemagne",
       "The Caves of Altamira",
@@ -125,7 +125,7 @@ steelyDanDataset.versions[steelyDanDatasetVersion].songData = [
   },
   {
     album: "AJA",
-    img: "Albums/temp.gif",
+    img: "Albums/aja.jpg",
     tracks: [
       "Black Cow",
       "Aja",
@@ -138,7 +138,7 @@ steelyDanDataset.versions[steelyDanDatasetVersion].songData = [
   },
   {
     album: "GAU",
-    img: "Albums/temp.gif",
+    img: "Albums/gau.jpg",
     tracks: [
       "Babylon Sisters",
       "Hey Nineteen",
@@ -151,7 +151,7 @@ steelyDanDataset.versions[steelyDanDatasetVersion].songData = [
   },
   {
     album: "TAN",
-    img: "Albums/temp.gif",
+    img: "Albums/tan.jpg",
     tracks: [
       "Gaslighting Abbie",
       "What a Shame About Me",
@@ -166,7 +166,7 @@ steelyDanDataset.versions[steelyDanDatasetVersion].songData = [
   },
   {
     album: "EMG",
-    img: "Albums/temp.gif",
+    img: "Albums/emg.jpg",
     tracks: [
       "The Last Mall",
       "Things I Miss the Most",

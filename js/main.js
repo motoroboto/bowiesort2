@@ -11,13 +11,14 @@ let currentVersion = ""; // Which version of songData and options are used.
 /** @type {(boolean|boolean[])[]} */
 let optTaken = []; // Records which options are set.
 
-/** Save data v2: format, dataset ID/version, timing, choices, and selected options. */
+/** Save data v3 adds the active sort mode to the existing save fields. */
 let timestamp = 0;
 let timeTaken = 0;
 let choices = "";
 let optStr = "";
 let suboptStr = "";
 let timeError = false;
+let sortMode = "songs";
 
 /** Intermediate sorter data. */
 let sortedIndexList = [];
@@ -53,9 +54,141 @@ let loading = false;
 let totalMatchs = 0;
 let sorterURL = window.location.host + window.location.pathname;
 let storedSaveType = "";
+let remoteSession = null;
+let remoteSavedSorts = new Map();
+
+function initializeMobileNavigation() {
+  const navButtons = document.getElementById("nav-buttons");
+  const menuToggle = document.getElementById("mobile-menu-toggle");
+
+  function setExpanded(expanded) {
+    navButtons.classList.toggle("is-expanded", expanded);
+    menuToggle.setAttribute("aria-expanded", String(expanded));
+    menuToggle.setAttribute(
+      "aria-label",
+      expanded ? "Close menu" : "Open menu",
+    );
+  }
+
+  menuToggle.addEventListener("click", () => {
+    setExpanded(menuToggle.getAttribute("aria-expanded") !== "true");
+  });
+  navButtons.addEventListener("click", (event) => {
+    if (event.target.closest(".nav-actions > .nav-button")) {
+      setExpanded(false);
+    }
+  });
+  document.addEventListener("click", (event) => {
+    if (!navButtons.contains(event.target)) setExpanded(false);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") setExpanded(false);
+  });
+}
+
+function getAlbumModeCandidates(selectedOnly = false) {
+  const releaseEntries =
+    dataSet[currentDatasetId]?.versions[currentVersion]?.songData || [];
+  const artworkByGroup = new Map();
+
+  releaseEntries.forEach((entry) => {
+    if (!("tracks" in entry)) return;
+
+    const trackImage = entry.tracks.find(
+      (track) => typeof track !== "string" && track.img,
+    )?.img;
+    const image = entry.img || trackImage;
+    if (!image) return;
+
+    if ("album" in entry) {
+      artworkByGroup.set(`albums:${entry.album}`, image);
+    }
+    if ("expanded" in entry) {
+      const keys = Array.isArray(entry.expanded)
+        ? entry.expanded
+        : [entry.expanded];
+      keys.forEach((key) => {
+        if (!artworkByGroup.has(`expanded:${key}`)) {
+          artworkByGroup.set(`expanded:${key}`, image);
+        }
+      });
+    }
+  });
+
+  const candidates = [];
+  const missing = [];
+  options
+    .filter(
+      (option) =>
+        ["albums", "expanded"].includes(option.key) &&
+        Array.isArray(option.sub),
+    )
+    .forEach((option) => {
+      if (
+        selectedOnly &&
+        !document.getElementById(`cbgroup-${option.key}`)?.checked
+      ) {
+        return;
+      }
+
+      option.sub.forEach((suboption, index) => {
+        if (
+          selectedOnly &&
+          !document.getElementById(`cb-${option.key}-${index}`)?.checked
+        ) {
+          return;
+        }
+
+        const image = artworkByGroup.get(`${option.key}:${suboption.key}`);
+        if (!image) {
+          if (selectedOnly) missing.push(suboption.name);
+          return;
+        }
+        candidates.push({ name: suboption.name, img: image, opts: {} });
+      });
+    });
+
+  return { candidates, missing };
+}
+
+function updateSortModeControls() {
+  const toggle = document.getElementById("album-mode-toggle");
+  if (!toggle) return;
+
+  const albumModeAvailable = getAlbumModeCandidates().candidates.length >= 2;
+  const isLocked = Boolean(timestamp);
+  toggle.checked = sortMode === "albums";
+  toggle.disabled = isLocked || !albumModeAvailable;
+  toggle.title = albumModeAvailable
+    ? "Choose whether to rank songs or albums"
+    : "Album mode is not available for this artist yet.";
+
+  options
+    .filter((option) => !("sub" in option))
+    .forEach((option) => {
+      const filter = document.getElementById(`cb-${option.key}`);
+      if (filter) filter.disabled = isLocked || sortMode === "albums";
+    });
+}
+
+function initializeSortMode() {
+  const toggle = document.getElementById("album-mode-toggle");
+  toggle.addEventListener("change", () => {
+    if (timestamp) {
+      toggle.checked = sortMode === "albums";
+      return;
+    }
+    sortMode = toggle.checked ? "albums" : "songs";
+    updateSortModeControls();
+  });
+  updateSortModeControls();
+}
 
 /** Initialize script. */
 function init() {
+  initializeMobileNavigation();
+  initializeSortMode();
+
   /** Define button behavior. */
   document.getElementById("start-button").addEventListener("click", start);
   document
@@ -191,12 +324,23 @@ function init() {
     decodeQuery();
   }
   updateArtistName();
+  initializeRemoteSaveUI();
 }
 
 /** Begin sorting. */
 function start() {
-  /** Copy data into sorting array to filter. */
-  songDataToSort = songData.slice(0);
+  if (sortMode === "albums") {
+    const { candidates, missing } = getAlbumModeCandidates(true);
+    if (missing.length > 0) {
+      alert(
+        `Could not find album data or artwork for: ${missing.join(", ")}.`,
+      );
+      return;
+    }
+    songDataToSort = candidates;
+  } else {
+    songDataToSort = songData.slice(0);
+  }
 
   /** Check selected options and convert to boolean array form. */
   optTaken = [];
@@ -225,46 +369,49 @@ function start() {
   const includeSets = [];
   const excludeSets = [];
 
-  options.forEach((opt, index) => {
-    if ("sub" in opt) {
-      if (
+  if (sortMode === "songs") {
+    options.forEach((opt, index) => {
+      if ("sub" in opt) {
+        if (
+          Array.isArray(optTaken[index])
+            ? optTaken[index].some(Boolean)
+            : optTaken[index]
+        ) {
+          const subArray = optTaken[index].reduce((arr, subBool, subIndex) => {
+            if (subBool) arr.push(options[index].sub[subIndex].key);
+            return arr;
+          }, []);
+          includeSets.push(
+            songDataToSort.filter(
+              (song) =>
+                opt.key in song.opts &&
+                song.opts[opt.key].some((key) => subArray.includes(key)),
+            ),
+          );
+        }
+      } else if (
         Array.isArray(optTaken[index])
           ? optTaken[index].some(Boolean)
           : optTaken[index]
       ) {
-        const subArray = optTaken[index].reduce((arr, subBool, subIndex) => {
-          if (subBool) arr.push(options[index].sub[subIndex].key);
-          return arr;
-        }, []);
-        includeSets.push(
-          songDataToSort.filter(
-            (song) =>
-              opt.key in song.opts &&
-              song.opts[opt.key].some((key) => subArray.includes(key)),
-          ),
-        );
+        excludeSets.push((song) => !song.opts[opt.key]);
       }
-    } else if (
-      Array.isArray(optTaken[index])
-        ? optTaken[index].some(Boolean)
-        : optTaken[index]
-    ) {
-      excludeSets.push((song) => !song.opts[opt.key]);
+    });
+
+    console.log("includeSets", includeSets);
+    if (includeSets.length > 0) {
+      // Union of all include filters
+      const union = new Set(includeSets.flat());
+      songDataToSort = songDataToSort.filter((song) => union.has(song));
     }
-  });
-  console.log("includeSets", includeSets);
-  if (includeSets.length > 0) {
-    // Union of all include filters
-    const union = new Set(includeSets.flat());
-    songDataToSort = songDataToSort.filter((song) => union.has(song));
+
+    console.log("After filter", songDataToSort.length);
+
+    // Track exclusions, such as bonus tracks and covers, apply on top.
+    excludeSets.forEach((excludeFn) => {
+      songDataToSort = songDataToSort.filter(excludeFn);
+    });
   }
-
-  console.log("After filter", songDataToSort.length);
-
-  // Track exclusions, such as bonus tracks and covers, apply on top.
-  excludeSets.forEach((excludeFn) => {
-    songDataToSort = songDataToSort.filter(excludeFn);
-  });
   /** Convert boolean array form to string form. */
   optStr = "";
   suboptStr = "";
@@ -288,12 +435,18 @@ function start() {
   console.log("optTaken", JSON.stringify(optTaken));
 
   if (songDataToSort.length < 2) {
-    alert("Cannot sort with less than two songs. Please reselect.");
+    alert(
+      sortMode === "albums"
+        ? "Cannot sort with less than two albums or expanded releases. Please reselect."
+        : "Cannot sort with less than two songs. Please reselect.",
+    );
     return;
   }
 
   /** Shuffle song array with timestamp seed. */
   timestamp = timestamp || new Date().getTime();
+  updateSortModeControls();
+  updateRemoteSaveControls();
   if (new Date(timestamp) < new Date(currentVersion)) {
     timeError = true;
   }
@@ -677,7 +830,13 @@ function result(imageNum = 0) {
   document.getElementById("sorter").style.display = "none";
   document.querySelector(".progress").style.display = "none";
 
-  const header = `<table id="resultTable"><thead><tr><th scope="col">#</th><th scope="col">Song</th></tr></thead><tbody>`;
+  const resultType = sortMode === "albums" ? "Album" : "Song";
+  const artistName = dataSet[currentDatasetId]?.artist || "Artist";
+  document.querySelector(".resultHeader h1").textContent =
+    `Your ${artistName} ${resultType} Ranking`;
+  document.querySelector(".results thead th:nth-child(2)").textContent =
+    resultType;
+
   const timeStr = `This sorter was completed on ${new Date(timestamp + timeTaken).toString()} and took ${msToReadableTime(timeTaken)}. <a href="${location.protocol}//${sorterURL}">Do another sorter?</a>`;
 
   const res = (song, num) => {
@@ -806,6 +965,338 @@ function getSaveStorageKey(key) {
   return `${sorterURL}_${currentDatasetId}_${key}`;
 }
 
+function initializeRemoteSaveUI() {
+  const authForm = document.getElementById("account-auth-form");
+  const authFields = authForm.querySelectorAll("input, button");
+  const remoteSaves = window.RemoteSaves;
+
+  if (!remoteSaves?.available) {
+    setRemoteSaveStatus(
+      remoteSaves?.setupError ||
+        "The remote-save service is unavailable. Local saves still work.",
+      true,
+    );
+    authFields.forEach((field) => (field.disabled = true));
+    return;
+  }
+
+  authFields.forEach((field) => (field.disabled = true));
+  authForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    signInToAccount();
+  });
+  document
+    .getElementById("account-signup")
+    .addEventListener("click", createAccount);
+  document
+    .getElementById("account-signout")
+    .addEventListener("click", signOutOfAccount);
+  document
+    .getElementById("remote-save-new")
+    .addEventListener("click", saveRemoteSortAsNew);
+  document
+    .getElementById("remote-save-update")
+    .addEventListener("click", updateSelectedRemoteSort);
+  document
+    .getElementById("remote-save-load")
+    .addEventListener("click", loadSelectedRemoteSort);
+  document
+    .getElementById("remote-save-rename")
+    .addEventListener("click", renameSelectedRemoteSort);
+  document
+    .getElementById("remote-save-delete")
+    .addEventListener("click", deleteSelectedRemoteSort);
+  document
+    .getElementById("remote-save-refresh")
+    .addEventListener("click", () => refreshRemoteSaveList());
+  document
+    .getElementById("remote-save-list")
+    .addEventListener("change", () => {
+      const selectedSave = remoteSavedSorts.get(
+        document.getElementById("remote-save-list").value,
+      );
+      if (selectedSave) {
+        document.getElementById("remote-save-title").value =
+          selectedSave.title;
+      }
+      updateRemoteSaveControls();
+    });
+
+  remoteSaves.onAuthStateChange((event, session) => {
+    if (event === "INITIAL_SESSION") return;
+    window.setTimeout(() => {
+      setRemoteSession(session);
+      if (session) {
+        refreshRemoteSaveList();
+      } else {
+        setRemoteSaveStatus(
+          "Signed out. Browser saves continue to work as before.",
+        );
+      }
+    }, 0);
+  });
+
+  remoteSaves
+    .getSession()
+    .then((session) => {
+      setRemoteSession(session);
+      if (session) return refreshRemoteSaveList();
+    })
+    .catch((error) => {
+      setRemoteSession(null);
+      reportRemoteSaveError("Could not check the account session", error);
+    });
+}
+
+function setRemoteSession(session) {
+  remoteSession = session;
+  const authForm = document.getElementById("account-auth-form");
+  const authFields = authForm.querySelectorAll("input, button");
+  const isSignedIn = Boolean(session);
+
+  authForm.hidden = isSignedIn;
+  document.getElementById("account-session").hidden = !isSignedIn;
+  authFields.forEach((field) => (field.disabled = isSignedIn));
+  document.getElementById("account-user").textContent =
+    session?.user?.email || "Signed-in account";
+  document.getElementById("account-password").value = "";
+
+  if (!isSignedIn) {
+    remoteSavedSorts.clear();
+    const saveList = document.getElementById("remote-save-list");
+    saveList.replaceChildren(new Option("No saves loaded", ""));
+  }
+  updateRemoteSaveControls();
+}
+
+function setRemoteSaveStatus(message, isError = false) {
+  const status = document.getElementById("account-status");
+  status.textContent = message;
+  status.dataset.error = String(isError);
+}
+
+function reportRemoteSaveError(action, error) {
+  console.error(`${action}:`, error);
+  setRemoteSaveStatus(`${action}: ${error.message || error}`, true);
+}
+
+function updateRemoteSaveControls() {
+  const isSignedIn = Boolean(remoteSession);
+  const hasActiveSort = Boolean(timestamp);
+  const hasSelectedSave = Boolean(
+    document.getElementById("remote-save-list")?.value,
+  );
+
+  document.getElementById("remote-save-new").disabled =
+    !isSignedIn || !hasActiveSort;
+  document.getElementById("remote-save-update").disabled =
+    !isSignedIn || !hasActiveSort || !hasSelectedSave;
+  document.getElementById("remote-save-load").disabled =
+    !isSignedIn || !hasSelectedSave;
+  document.getElementById("remote-save-rename").disabled =
+    !isSignedIn || !hasSelectedSave;
+  document.getElementById("remote-save-delete").disabled =
+    !isSignedIn || !hasSelectedSave;
+}
+
+async function refreshRemoteSaveList(preferredSaveId = "") {
+  if (!remoteSession) return;
+
+  try {
+    const saves = await window.RemoteSaves.listSaves(remoteSession.user.id);
+    remoteSavedSorts = new Map(saves.map((save) => [save.id, save]));
+    const saveList = document.getElementById("remote-save-list");
+    const placeholder = document.createElement("option");
+    placeholder.value = "";
+    placeholder.textContent = saves.length
+      ? "Select a saved sort"
+      : "No saved sorts yet";
+    saveList.replaceChildren(placeholder);
+
+    saves.forEach((save) => {
+      const option = document.createElement("option");
+      const updatedAt = new Date(save.updated_at).toLocaleString();
+      option.value = save.id;
+      option.textContent = `${save.title} — ${save.dataset_id} — ${save.save_type} — ${updatedAt}`;
+      saveList.append(option);
+    });
+
+    if (remoteSavedSorts.has(preferredSaveId)) {
+      saveList.value = preferredSaveId;
+    }
+    updateRemoteSaveControls();
+    setRemoteSaveStatus(
+      `Loaded ${saves.length} account save${saves.length === 1 ? "" : "s"}.`,
+    );
+  } catch (error) {
+    reportRemoteSaveError("Could not load account saves", error);
+  }
+}
+
+async function signInToAccount() {
+  const email = document.getElementById("account-email").value.trim();
+  const password = document.getElementById("account-password").value;
+  setRemoteSaveStatus("Signing in...");
+
+  try {
+    const { session } = await window.RemoteSaves.signIn(email, password);
+    if (!session) throw new Error("No active session was returned.");
+    setRemoteSession(session);
+    await refreshRemoteSaveList();
+    setRemoteSaveStatus("Signed in.");
+  } catch (error) {
+    reportRemoteSaveError("Could not sign in", error);
+  }
+}
+
+async function createAccount() {
+  const authForm = document.getElementById("account-auth-form");
+  if (!authForm.reportValidity()) return;
+
+  const email = document.getElementById("account-email").value.trim();
+  const password = document.getElementById("account-password").value;
+  setRemoteSaveStatus("Creating account...");
+
+  try {
+    const { session } = await window.RemoteSaves.signUp(email, password);
+    if (!session) {
+      document.getElementById("account-password").value = "";
+      setRemoteSaveStatus(
+        "Account created. Check your email to confirm it, then sign in.",
+      );
+      return;
+    }
+    setRemoteSession(session);
+    await refreshRemoteSaveList();
+    setRemoteSaveStatus("Account created and signed in.");
+  } catch (error) {
+    reportRemoteSaveError("Could not create account", error);
+  }
+}
+
+async function signOutOfAccount() {
+  setRemoteSaveStatus("Signing out...");
+  try {
+    await window.RemoteSaves.signOut();
+    setRemoteSession(null);
+    setRemoteSaveStatus(
+      "Signed out. Browser saves continue to work as before.",
+    );
+  } catch (error) {
+    reportRemoteSaveError("Could not sign out", error);
+  }
+}
+
+function getRemoteSaveData() {
+  if (!timestamp) {
+    throw new Error("Start or load a sort before saving it to your account.");
+  }
+  return {
+    dataset_id: currentDatasetId,
+    dataset_version: currentVersion,
+    save_type: timeTaken ? "Last Result" : "Progress",
+    payload: generateSavedata(),
+  };
+}
+
+async function saveRemoteSortAsNew() {
+  const title = document.getElementById("remote-save-title").value.trim();
+  if (!title) {
+    setRemoteSaveStatus("Enter a name for this account save.", true);
+    document.getElementById("remote-save-title").focus();
+    return;
+  }
+  if (!remoteSession) return;
+  setRemoteSaveStatus("Saving a new account copy...");
+
+  try {
+    const save = await window.RemoteSaves.createSave(remoteSession.user.id, {
+      ...getRemoteSaveData(),
+      title,
+    });
+    await refreshRemoteSaveList(save.id);
+    setRemoteSaveStatus(`Saved "${save.title}" to your account.`);
+  } catch (error) {
+    reportRemoteSaveError("Could not save to your account", error);
+  }
+}
+
+async function updateSelectedRemoteSort() {
+  const saveId = document.getElementById("remote-save-list").value;
+  const selectedSave = remoteSavedSorts.get(saveId);
+  if (!remoteSession || !selectedSave) return;
+  if (!window.confirm(`Replace "${selectedSave.title}" with the current sort?`))
+    return;
+  setRemoteSaveStatus("Updating account save...");
+
+  try {
+    await window.RemoteSaves.updateSave(
+      remoteSession.user.id,
+      saveId,
+      getRemoteSaveData(),
+    );
+    await refreshRemoteSaveList(saveId);
+    setRemoteSaveStatus(`Updated "${selectedSave.title}".`);
+  } catch (error) {
+    reportRemoteSaveError("Could not update account save", error);
+  }
+}
+
+async function loadSelectedRemoteSort() {
+  const selectedSave = remoteSavedSorts.get(
+    document.getElementById("remote-save-list").value,
+  );
+  if (!selectedSave) return;
+
+  if (decodeQuery(selectedSave.payload)) {
+    document.getElementById("remote-save-title").value = selectedSave.title;
+    setRemoteSaveStatus(`Loaded "${selectedSave.title}".`);
+  } else {
+    setRemoteSaveStatus(
+      `Could not load "${selectedSave.title}": its save data is invalid.`,
+      true,
+    );
+  }
+}
+
+async function renameSelectedRemoteSort() {
+  const saveId = document.getElementById("remote-save-list").value;
+  const selectedSave = remoteSavedSorts.get(saveId);
+  const title = document.getElementById("remote-save-title").value.trim();
+  if (!remoteSession || !selectedSave) return;
+  if (!title) {
+    setRemoteSaveStatus("Enter a name for this account save.", true);
+    document.getElementById("remote-save-title").focus();
+    return;
+  }
+  setRemoteSaveStatus("Renaming account save...");
+
+  try {
+    await window.RemoteSaves.renameSave(remoteSession.user.id, saveId, title);
+    await refreshRemoteSaveList(saveId);
+    setRemoteSaveStatus(`Renamed account save to "${title}".`);
+  } catch (error) {
+    reportRemoteSaveError("Could not rename account save", error);
+  }
+}
+
+async function deleteSelectedRemoteSort() {
+  const saveId = document.getElementById("remote-save-list").value;
+  const selectedSave = remoteSavedSorts.get(saveId);
+  if (!remoteSession || !selectedSave) return;
+  if (!window.confirm(`Delete "${selectedSave.title}" from your account?`))
+    return;
+  setRemoteSaveStatus("Deleting account save...");
+
+  try {
+    await window.RemoteSaves.deleteSave(remoteSession.user.id, saveId);
+    await refreshRemoteSaveList();
+    setRemoteSaveStatus(`Deleted "${selectedSave.title}".`);
+  } catch (error) {
+    reportRemoteSaveError("Could not delete account save", error);
+  }
+}
+
 function generateImage() {
   const timeFinished = timestamp + timeTaken;
   const tzoffset = new Date().getTimezoneOffset() * 60000;
@@ -849,7 +1340,7 @@ function generateTextList() {
 }
 
 function generateSavedata() {
-  const saveData = `2|${currentDatasetId}|${currentVersion}|${timeError ? "1" : "0"}|${timestamp}|${timeTaken}|${choices}|${optStr}${suboptStr}`;
+  const saveData = `3|${sortMode}|${currentDatasetId}|${currentVersion}|${timeError ? "1" : "0"}|${timestamp}|${timeTaken}|${choices}|${optStr}${suboptStr}`;
   return LZString.compressToEncodedURIComponent(saveData);
 }
 
@@ -904,6 +1395,7 @@ function setLatestDataset(datasetId) {
   timeTaken = 0;
   choices = "";
   timeError = false;
+  sortMode = "songs";
 
   const dataset = dataSet[datasetId];
   if (!dataset || Object.keys(dataset.versions).length === 0) {
@@ -920,6 +1412,7 @@ function setLatestDataset(datasetId) {
   options = dataset.versions[currentVersion].options;
 
   populateOptions();
+  updateSortModeControls();
   try {
     storedSaveType = localStorage.getItem(getSaveStorageKey("saveType")) || "";
   } catch (err) {
@@ -1003,8 +1496,10 @@ function decodeQuery(queryString = window.location.search.slice(1)) {
       throw new Error("Save data could not be decompressed");
     }
 
+    const saveFields = decoded.split("|");
+    const formatVersion = saveFields.shift();
+    const savedSortMode = formatVersion === "3" ? saveFields.shift() : "songs";
     const [
-      formatVersion,
       savedDatasetId,
       savedDatasetVersion,
       timeErrorValue,
@@ -1013,12 +1508,15 @@ function decodeQuery(queryString = window.location.search.slice(1)) {
       savedChoices,
       optDecoded,
       ...suboptDecoded
-    ] = decoded.split("|");
+    ] = saveFields;
     const savedDataset = dataSet[savedDatasetId];
     const savedVersion = savedDataset?.versions[savedDatasetVersion];
 
-    if (formatVersion !== "2") {
+    if (formatVersion !== "2" && formatVersion !== "3") {
       throw new Error("Unsupported save data version");
+    }
+    if (formatVersion === "3" && !["songs", "albums"].includes(savedSortMode)) {
+      throw new Error("Invalid saved sort mode");
     }
     if (!savedVersion) {
       throw new Error(`Unknown dataset: ${savedDatasetId}`);
@@ -1041,6 +1539,7 @@ function decodeQuery(queryString = window.location.search.slice(1)) {
     timestamp = Number(timestampValue);
     timeTaken = Number(timeTakenValue);
     choices = savedChoices;
+    sortMode = savedSortMode;
 
     options = savedVersion.options;
     songData = flattenSongData(savedVersion.songData);
@@ -1071,6 +1570,7 @@ function decodeQuery(queryString = window.location.search.slice(1)) {
       }
     });
 
+    updateSortModeControls();
     successfulLoad = true;
   } catch (err) {
     console.error(`Error loading shareable link: ${err}`);
@@ -1080,6 +1580,7 @@ function decodeQuery(queryString = window.location.search.slice(1)) {
   if (successfulLoad) {
     start();
   }
+  return Boolean(successfulLoad);
 }
 
 /**

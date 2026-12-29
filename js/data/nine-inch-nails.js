@@ -114,7 +114,7 @@ nineInchNailsDataset.versions[nineInchNailsDatasetVersion].options = [
 nineInchNailsDataset.versions[nineInchNailsDatasetVersion].songData = [
   {
     album: "PHM",
-    img: "Albums/temp.gif",
+    img: "Albums/PHM.jpg",
     tracks: [
       "Head Like a Hole",
       "Terrible Lie",
@@ -130,7 +130,7 @@ nineInchNailsDataset.versions[nineInchNailsDatasetVersion].songData = [
   },
   {
     album: "BRK",
-    img: "Albums/temp.gif",
+    img: "Albums/BRK.jpg",
     tracks: [
       {
         name: "Pinion",
@@ -156,7 +156,7 @@ nineInchNailsDataset.versions[nineInchNailsDatasetVersion].songData = [
   },
   {
     album: "TDS",
-    img: "Albums/temp.gif",
+    img: "Albums/TDS.jpg",
     tracks: [
       "Mr. Self Destruct",
       "Piggy",
@@ -179,7 +179,7 @@ nineInchNailsDataset.versions[nineInchNailsDatasetVersion].songData = [
   },
   {
     album: "FRAG",
-    img: "Albums/temp.gif",
+    img: "Albums/FRAG.jpg",
     tracks: [
       "Somewhat Damaged",
       "The Day the World Went Away",
@@ -223,7 +223,7 @@ nineInchNailsDataset.versions[nineInchNailsDatasetVersion].songData = [
   },
   {
     album: "WT",
-    img: "Albums/temp.gif",
+    img: "Albums/WT.jpg",
     tracks: [
       "All the Love in the World",
       "You Know What You Are?",
@@ -242,7 +242,7 @@ nineInchNailsDataset.versions[nineInchNailsDatasetVersion].songData = [
   },
   {
     album: "YZ",
-    img: "Albums/temp.gif",
+    img: "Albums/YZ.jpg",
     tracks: [
       {
         name: "Hyperpower!",
@@ -267,7 +267,7 @@ nineInchNailsDataset.versions[nineInchNailsDatasetVersion].songData = [
   },
   {
     album: "GHOSTS",
-    img: "Albums/temp.gif",
+    img: "Albums/GHOSTS.jpg",
     opts: { instrumental: true },
     tracks: [
       "1 Ghosts I",
@@ -310,7 +310,7 @@ nineInchNailsDataset.versions[nineInchNailsDatasetVersion].songData = [
   },
   {
     album: "SLIP",
-    img: "Albums/temp.gif",
+    img: "Albums/SLIP.jpg",
     tracks: [
       {
         name: "999,999",
@@ -335,7 +335,7 @@ nineInchNailsDataset.versions[nineInchNailsDatasetVersion].songData = [
   },
   {
     album: "HM",
-    img: "Albums/temp.gif",
+    img: "Albums/HM.jpg",
     tracks: [
       {
         name: "The Eater of Dreams",
@@ -361,7 +361,7 @@ nineInchNailsDataset.versions[nineInchNailsDatasetVersion].songData = [
   },
   {
     album: "NTAE",
-    img: "Albums/temp.gif",
+    img: "Albums/NTAE.jpg",
     tracks: [
       "Branches/Bones",
       "Dear World,",
@@ -372,7 +372,7 @@ nineInchNailsDataset.versions[nineInchNailsDatasetVersion].songData = [
   },
   {
     album: "AV",
-    img: "Albums/temp.gif",
+    img: "Albums/AV.jpg",
     tracks: [
       "Less Than",
       "The Lovers",
@@ -383,7 +383,7 @@ nineInchNailsDataset.versions[nineInchNailsDatasetVersion].songData = [
   },
   {
     album: "BW",
-    img: "Albums/temp.gif",
+    img: "Albums/BW.jpg",
     tracks: [
       "Shit Mirror",
       "Ahead of Ourselves",
@@ -401,7 +401,7 @@ nineInchNailsDataset.versions[nineInchNailsDatasetVersion].songData = [
   },
   {
     album: "GV",
-    img: "Albums/temp.gif",
+    img: "Albums/GV.jpg",
     opts: { instrumental: true },
     tracks: [
       "Letting Go While Holding On",
@@ -416,7 +416,7 @@ nineInchNailsDataset.versions[nineInchNailsDatasetVersion].songData = [
   },
   {
     album: "GVI",
-    img: "Albums/temp.gif",
+    img: "Albums/GVI.jpg",
     opts: { instrumental: true },
     tracks: [
       "The Cursed Clock",
@@ -438,7 +438,7 @@ nineInchNailsDataset.versions[nineInchNailsDatasetVersion].songData = [
   },
   {
     expanded: "NINZ",
-    img: "Albums/temp.gif",
+    img: "Expanded%20Releases/NINZ.jpg",
     tracks: [
       {
         name: "Intro",
@@ -462,7 +462,7 @@ nineInchNailsDataset.versions[nineInchNailsDatasetVersion].songData = [
   },
   {
     expanded: "AATC",
-    img: "Albums/temp.gif",
+    img: "Expanded%20Releases/AATC.jpg",
     tracks: [
       "Terrible Lie (live)",
       "Sin (live)",
@@ -490,7 +490,7 @@ nineInchNailsDataset.versions[nineInchNailsDatasetVersion].songData = [
   },
   {
     expanded: "STILL",
-    img: "Albums/temp.gif",
+    img: "Expanded%20Releases/STILL.jpg",
     tracks: [
       "Something I Can Never Have (Still)",
       {
@@ -517,7 +517,7 @@ nineInchNailsDataset.versions[nineInchNailsDatasetVersion].songData = [
   },
   {
     expanded: "FDS",
-    img: "Albums/temp.gif",
+    img: "Expanded%20Releases/FDS.jpg",
     tracks: [
       "Piggy (Nothing Can Stop Me Now)",
       "The Art of Self Destruction, Part One",
@@ -534,7 +534,7 @@ nineInchNailsDataset.versions[nineInchNailsDatasetVersion].songData = [
   },
   {
     expanded: "TFA",
-    img: "Albums/temp.gif",
+    img: "Expanded%20Releases/TFA.jpg",
     tracks: [
       "Slipping Away",
       "The Great Collapse",
@@ -553,7 +553,7 @@ nineInchNailsDataset.versions[nineInchNailsDatasetVersion].songData = [
   },
   {
     expanded: "YZR",
-    img: "Albums/temp.gif",
+    img: "Expanded%20Releases/YZR.jpg",
     tracks: [
       "Gunshots by Computer (Saul Williams Remix)",
       "The Great Destroyer (Modwheelmood Remix)",
@@ -573,7 +573,7 @@ nineInchNailsDataset.versions[nineInchNailsDatasetVersion].songData = [
   },
   {
     expanded: "QUAKE",
-    img: "Albums/temp.gif",
+    img: "Expanded%20Releases/QUAKE.jpg",
     opts: { instrumental: true },
     tracks: [
       "Quake Theme",
@@ -590,7 +590,7 @@ nineInchNailsDataset.versions[nineInchNailsDatasetVersion].songData = [
   },
   {
     expanded: "TRONARES",
-    img: "Albums/temp.gif",
+    img: "Expanded%20Releases/TRONARES.jpg",
     tracks: [
       {
         name: "Init",
@@ -681,7 +681,7 @@ nineInchNailsDataset.versions[nineInchNailsDatasetVersion].songData = [
   },
   {
     expanded: "FIXED",
-    img: "Albums/temp.gif",
+    img: "Expanded%20Releases/FIXED.jpg",
     tracks: [
       "Gave Up (Remix)",
       "Wish (Remix)",
@@ -693,7 +693,7 @@ nineInchNailsDataset.versions[nineInchNailsDatasetVersion].songData = [
   },
   {
     expanded: "HALO",
-    img: "Albums/temp.gif",
+    img: "Expanded%20Releases/HALO.jpg",
     tracks: [
       "Down in It (Skin)",
       "Down in It (Shred)",
@@ -715,7 +715,7 @@ nineInchNailsDataset.versions[nineInchNailsDatasetVersion].songData = [
   },
   {
     expanded: "DEV1",
-    img: "Albums/temp.gif",
+    img: "Expanded%20Releases/DEV1.jpg",
     opts: { instrumental: true },
     tracks: [
       "Somewhat Damaged (Deviations 1)",
@@ -759,7 +759,7 @@ nineInchNailsDataset.versions[nineInchNailsDatasetVersion].songData = [
   },
   {
     expanded: "TAD",
-    img: "Albums/temp.gif",
+    img: "Expanded%20Releases/TAD.jpg",
     tracks: [
       {
         name: "Converge",

@@ -46,6 +46,15 @@
   padding-right: 2vw;
 }
 
+#header .mobile-menu-toggle {
+  display: none;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+}
+
 .nav-button {
   margin-right: 1vw;
 }
@@ -53,6 +62,78 @@
 .nav-button > img {
   width: 1.75em;
   /* margin: -1 !important; */
+}
+
+#header .account-dropdown {
+  position: static;
+}
+
+.account-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: auto;
+  width: min(26rem, calc(100vw - 1rem));
+  max-height: calc(100vh - 5.5rem);
+  overflow-y: auto;
+}
+
+.account-menu-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.account-menu-content form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.account-menu-content input,
+.account-menu-content select {
+  width: 100%;
+  max-width: 32rem;
+  padding: 0.375rem 0.75rem;
+  border: 1px solid var(--bs-border-color);
+  border-radius: 0.375rem;
+  color: var(--bs-body-color);
+  background-color: var(--bs-body-bg);
+}
+
+.account-actions,
+.account-user-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.account-user-row {
+  justify-content: space-between;
+}
+
+#account-status {
+  min-height: 1.5em;
+  margin: 0;
+}
+
+.sort-mode-row {
+  justify-content: center;
+  margin: 0.75rem auto;
+}
+
+.sort-mode-switch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.sort-mode-switch .form-check {
+  width: 2.5em;
+  min-height: 0;
+  margin: 0;
 }
 
 .progress {
@@ -397,5 +478,57 @@ body.dark-mode #info a {
   }
   .options {
     width: 95%;
+  }
+}
+
+@media (max-width: 767.98px) {
+  #header .mobile-menu-toggle {
+    display: inline-flex;
+    margin-right: 2vw;
+  }
+
+  #header .nav-buttons {
+    position: static;
+  }
+
+  #header .nav-actions {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    display: none;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: center;
+    gap: 0.25rem;
+    box-sizing: border-box;
+    height: 3.75rem;
+    padding: 0.375rem 0.5rem;
+    border-top: 1px solid var(--bs-border-color);
+    background-color: var(--bs-body-bg);
+    box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.12);
+    z-index: 1;
+  }
+
+  #header .nav-buttons.is-expanded .nav-actions {
+    display: grid;
+  }
+
+  #header .nav-actions > .nav-button,
+  #header .nav-actions > .dropdown {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+  }
+
+  #header .nav-actions .nav-button {
+    width: 100%;
+    max-width: 4rem;
+    margin-right: 0;
+  }
+
+  #header .account-menu {
+    top: calc(100% + 3.75rem);
+    max-height: calc(100vh - 11.5rem);
   }
 }
