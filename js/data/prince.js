@@ -146,11 +146,11 @@ princeDataset.versions[princeDatasetVersion].options = [
   },
 ];
 
-// Use the shared placeholder until licensed album artwork is available.
+// Use local album artwork where available, with a shared placeholder otherwise.
 princeDataset.versions[princeDatasetVersion].songData = [
   {
     album: "FY",
-    img: "../temp.gif",
+    img: "Albums/fy.jpg",
     tracks: [
       "For You",
       "In Love",
@@ -165,7 +165,7 @@ princeDataset.versions[princeDatasetVersion].songData = [
   },
   {
     album: "PRINCE79",
-    img: "../temp.gif",
+    img: "Albums/prince.jpg",
     tracks: [
       "I Wanna Be Your Lover",
       "Why You Wanna Treat Me So Bad?",
@@ -180,7 +180,7 @@ princeDataset.versions[princeDatasetVersion].songData = [
   },
   {
     album: "DIRTYMIND",
-    img: "../temp.gif",
+    img: "Albums/dirtymind.jpg",
     tracks: [
       "Dirty Mind",
       "When You Were Mine",
@@ -194,7 +194,7 @@ princeDataset.versions[princeDatasetVersion].songData = [
   },
   {
     album: "CONTROVERSY",
-    img: "../temp.gif",
+    img: "Albums/controversy.jpg",
     tracks: [
       "Controversy",
       "Sexuality",
@@ -208,7 +208,7 @@ princeDataset.versions[princeDatasetVersion].songData = [
   },
   {
     album: "1999",
-    img: "../temp.gif",
+    img: "Albums/1999.jpg",
     tracks: [
       "1999",
       "Little Red Corvette",
@@ -225,7 +225,7 @@ princeDataset.versions[princeDatasetVersion].songData = [
   },
   {
     album: "PURPLERAIN",
-    img: "../temp.gif",
+    img: "Albums/purplerain.jpg",
     tracks: [
       "Let's Go Crazy",
       "Take Me with U",
@@ -240,7 +240,7 @@ princeDataset.versions[princeDatasetVersion].songData = [
   },
   {
     album: "AROUNDWORLD",
-    img: "../temp.gif",
+    img: "Albums/aroundtheworldinaday.jpg",
     tracks: [
       "Around the World in a Day",
       "Paisley Park",
@@ -255,7 +255,7 @@ princeDataset.versions[princeDatasetVersion].songData = [
   },
   {
     album: "PARADE",
-    img: "../temp.gif",
+    img: "Albums/parade.jpg",
     tracks: [
       "Christopher Tracy's Parade",
       "New Position",
@@ -273,7 +273,7 @@ princeDataset.versions[princeDatasetVersion].songData = [
   },
   {
     album: "SIGNOTIMES",
-    img: "../temp.gif",
+    img: "Albums/signothetimes.jpg",
     tracks: [
       "Sign o' the Times",
       "Play in the Sunshine",
@@ -295,7 +295,7 @@ princeDataset.versions[princeDatasetVersion].songData = [
   },
   {
     album: "LOVESEXY",
-    img: "../temp.gif",
+    img: "Albums/lovesexy.jpg",
     tracks: [
       "No",
       "Alphabet St.",
@@ -310,7 +310,7 @@ princeDataset.versions[princeDatasetVersion].songData = [
   },
   {
     album: "BATMAN",
-    img: "../temp.gif",
+    img: "Albums/batman.jpg",
     tracks: [
       "The Future",
       "Electric Chair",
@@ -325,7 +325,7 @@ princeDataset.versions[princeDatasetVersion].songData = [
   },
   {
     album: "GRAFFITIBRIDGE",
-    img: "../temp.gif",
+    img: "Albums/graffitibridge.jpg",
     tracks: [
       "Can't Stop This Feeling I Got",
       "New Power Generation, Part 1",
@@ -348,7 +348,7 @@ princeDataset.versions[princeDatasetVersion].songData = [
   },
   {
     album: "DIAMONDSPEARLS",
-    img: "../temp.gif",
+    img: "Albums/diamondsandpearls.jpg",
     tracks: [
       "Thunder",
       "Daddy Pop",
@@ -367,7 +367,7 @@ princeDataset.versions[princeDatasetVersion].songData = [
   },
   {
     album: "LOVESYMBOL",
-    img: "../temp.gif",
+    img: "Albums/lovesymbol.jpg",
     tracks: [
       "My Name Is Prince",
       "Sexy MF",
@@ -391,7 +391,7 @@ princeDataset.versions[princeDatasetVersion].songData = [
   },
   {
     album: "COME",
-    img: "../temp.gif",
+    img: "Albums/come.jpg",
     tracks: [
       "Come",
       "Space",
@@ -407,7 +407,7 @@ princeDataset.versions[princeDatasetVersion].songData = [
   },
   {
     album: "BLACKALBUM",
-    img: "../temp.gif",
+    img: "Albums/blackalbum.jpg",
     tracks: [
       "Le Grind",
       "Cindy C.",
@@ -421,7 +421,7 @@ princeDataset.versions[princeDatasetVersion].songData = [
   },
   {
     album: "GOLDEXPERIENCE",
-    img: "../temp.gif",
+    img: "Albums/goldexperience.jpg",
     tracks: [
       "P. Control",
       "NPG Operator (1)",
@@ -445,7 +445,7 @@ princeDataset.versions[princeDatasetVersion].songData = [
   },
   {
     album: "CHAOSDISORDER",
-    img: "../temp.gif",
+    img: "Albums/chaosanddisorder.jpg",
     tracks: [
       "Chaos and Disorder",
       "I Like It There",
@@ -462,7 +462,7 @@ princeDataset.versions[princeDatasetVersion].songData = [
   },
   {
     album: "EMANCIPATION",
-    img: "../temp.gif",
+    img: "Albums/emancipation.jpg",
     tracks: [
       "Jam of the Year",
       "Right Back Here in My Arms",
@@ -504,7 +504,7 @@ princeDataset.versions[princeDatasetVersion].songData = [
   },
   {
     album: "CRYSTALBALL",
-    img: "../temp.gif",
+    img: "Albums/crystalball.jpg",
     tracks: [
       "Crystal Ball",
       "Dream Factory",
@@ -540,7 +540,7 @@ princeDataset.versions[princeDatasetVersion].songData = [
   },
   {
     album: "THETRUTH",
-    img: "../temp.gif",
+    img: "Albums/truth.jpg",
     tracks: [
       "The Truth",
       "Don't Play Me",
@@ -558,7 +558,7 @@ princeDataset.versions[princeDatasetVersion].songData = [
   },
   {
     album: "VAULT",
-    img: "../temp.gif",
+    img: "Albums/vault.jpg",
     tracks: [
       "The Rest of My Life",
       "It's About That Walk",
@@ -574,7 +574,7 @@ princeDataset.versions[princeDatasetVersion].songData = [
   },
   {
     album: "RAVEUN2",
-    img: "../temp.gif",
+    img: "Albums/raveun2.jpg",
     tracks: [
       "Rave Un2 the Joy Fantastic",
       "Undisputed",
@@ -598,7 +598,7 @@ princeDataset.versions[princeDatasetVersion].songData = [
   },
   {
     album: "RAINBOWCHILDREN",
-    img: "../temp.gif",
+    img: "Albums/rainbowchildren.jpg",
     tracks: [
       "Rainbow Children",
       "Muse 2 the Pharaoh",
@@ -625,7 +625,7 @@ princeDataset.versions[princeDatasetVersion].songData = [
   },
   {
     album: "ONENITEALONE",
-    img: "../temp.gif",
+    img: "Albums/onenightalone.jpg",
     tracks: [
       "One Nite Alone...",
       "U're Gonna C Me",
@@ -641,7 +641,7 @@ princeDataset.versions[princeDatasetVersion].songData = [
   },
   {
     album: "XPECTATION",
-    img: "../temp.gif",
+    img: "Albums/xpectation.jpg",
     opts: { instrumental: true },
     tracks: [
       "Xhalation",
@@ -657,13 +657,13 @@ princeDataset.versions[princeDatasetVersion].songData = [
   },
   {
     album: "NEWS",
-    img: "../temp.gif",
+    img: "Albums/news.jpg",
     opts: { instrumental: true },
     tracks: ["North", "East", "West", "South"],
   },
   {
     album: "MUSICOLOGY",
-    img: "../temp.gif",
+    img: "Albums/musicology.jpg",
     tracks: [
       "Musicology",
       "Illusion, Coma, Pimp & Circumstance",
@@ -681,7 +681,7 @@ princeDataset.versions[princeDatasetVersion].songData = [
   },
   {
     album: "CHOCOLATEINVASION",
-    img: "../temp.gif",
+    img: "Albums/chocolateinvasion.jpg",
     tracks: [
       "When I Lay My Hands on U",
       "Judas Smile",
@@ -697,7 +697,7 @@ princeDataset.versions[princeDatasetVersion].songData = [
   },
   {
     album: "SLAUGHTERHOUSE",
-    img: "../temp.gif",
+    img: "Albums/slaughterhouse.jpg",
     tracks: [
       "Silicon",
       "S&M Groove",
@@ -713,7 +713,7 @@ princeDataset.versions[princeDatasetVersion].songData = [
   },
   {
     album: "3121",
-    img: "../temp.gif",
+    img: "Albums/3121.jpg",
     tracks: [
       "3121",
       "Lolita",
@@ -731,7 +731,7 @@ princeDataset.versions[princeDatasetVersion].songData = [
   },
   {
     album: "PLANETEARTH",
-    img: "../temp.gif",
+    img: "Albums/planetearth.jpg",
     tracks: [
       "Planet Earth",
       "Guitar",
@@ -747,7 +747,7 @@ princeDataset.versions[princeDatasetVersion].songData = [
   },
   {
     album: "LOTUSFLOW3R",
-    img: "../temp.gif",
+    img: "Albums/lotusflow3r.jpg",
     tracks: [
       "From the Lotus...",
       "Boom",
@@ -765,7 +765,7 @@ princeDataset.versions[princeDatasetVersion].songData = [
   },
   {
     album: "MPLSOUND",
-    img: "../temp.gif",
+    img: "Albums/mplsound.jpg",
     tracks: [
       "(There'll Never B) Another Like Me",
       "Chocolate Box",
@@ -780,7 +780,7 @@ princeDataset.versions[princeDatasetVersion].songData = [
   },
   {
     album: "20TEN",
-    img: "../temp.gif",
+    img: "Albums/20ten.jpg",
     tracks: [
       "Compassion",
       "Beginning Endlessly",
@@ -796,7 +796,7 @@ princeDataset.versions[princeDatasetVersion].songData = [
   },
   {
     album: "PLECTRUMELECTRUM",
-    img: "../temp.gif",
+    img: "Albums/plectrumelectrum.jpg",
     tracks: [
       "WOW",
       "PRETEZELBODYLOGIC",
@@ -814,7 +814,7 @@ princeDataset.versions[princeDatasetVersion].songData = [
   },
   {
     album: "ARTOFFICIALAGE",
-    img: "../temp.gif",
+    img: "Albums/artofficialage.jpg",
     tracks: [
       "Art Official Cage",
       "Clouds",
@@ -833,7 +833,7 @@ princeDataset.versions[princeDatasetVersion].songData = [
   },
   {
     album: "HITNRUN1",
-    img: "../temp.gif",
+    img: "Albums/hitnrun1.jpg",
     tracks: [
       "Million $ Show",
       "Shut This Down",
@@ -850,7 +850,7 @@ princeDataset.versions[princeDatasetVersion].songData = [
   },
   {
     album: "HITNRUN2",
-    img: "../temp.gif",
+    img: "Albums/hitnrun2.jpg",
     tracks: [
       "Baltimore",
       "Rocknroll Loveaffair",
@@ -868,7 +868,7 @@ princeDataset.versions[princeDatasetVersion].songData = [
   },
   {
     expanded: "GOLDN",
-    img: "../temp.gif",
+    img: "Expanded Releases/goldn.jpg",
     tracks: [
       "Goldn**** pt. 1",
       "Guess Who's Knockin'?",
@@ -890,7 +890,7 @@ princeDataset.versions[princeDatasetVersion].songData = [
   },
   {
     expanded: "EXODUS",
-    img: "../temp.gif",
+    img: "Expanded Releases/exodus.jpg",
     tracks: [
       "NPG Operator Intro",
       "Get Wild",
@@ -917,7 +917,7 @@ princeDataset.versions[princeDatasetVersion].songData = [
   },
   {
     expanded: "NEWPOWERSOUL",
-    img: "../temp.gif",
+    img: "Expanded Releases/newpowersoul.jpg",
     tracks: [
       "Newpower Soul",
       "Mad Sex",
@@ -934,13 +934,13 @@ princeDataset.versions[princeDatasetVersion].songData = [
   },
   {
     expanded: "MADHOUSE8",
-    img: "../temp.gif",
+    img: "Expanded Releases/madhouse8.jpg",
     opts: { instrumental: true },
     tracks: ["One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight"],
   },
   {
     expanded: "MADHOUSE16",
-    img: "../temp.gif",
+    img: "Expanded Releases/madhouse16.jpg",
     opts: { instrumental: true },
     tracks: [
       "Nine",
@@ -955,7 +955,7 @@ princeDataset.versions[princeDatasetVersion].songData = [
   },
   {
     expanded: "KAMASUTRA",
-    img: "../temp.gif",
+    img: "Expanded Releases/kamasutra.jpg",
     opts: { instrumental: true },
     tracks: [
       "The Plan",
@@ -973,7 +973,7 @@ princeDataset.versions[princeDatasetVersion].songData = [
   },
   {
     expanded: "PIANO1983",
-    img: "../temp.gif",
+    img: "Expanded Releases/piano1983.jpg",
     tracks: [
       "17 Days",
       "Purple Rain",
@@ -988,7 +988,7 @@ princeDataset.versions[princeDatasetVersion].songData = [
   },
   {
     expanded: "ORIGINALS",
-    img: "../temp.gif",
+    img: "Expanded Releases/originals.jpg",
     tracks: [
       "Sex Shooter",
       "Jungle Love",
@@ -1013,7 +1013,7 @@ princeDataset.versions[princeDatasetVersion].songData = [
   },
   {
     expanded: "WELCOME2AMERICA",
-    img: "../temp.gif",
+    img: "Expanded Releases/welcome2america.jpg",
     tracks: [
       "Welcome 2 America",
       "Running Game (Son of a Slave Master)",
@@ -1031,7 +1031,7 @@ princeDataset.versions[princeDatasetVersion].songData = [
   },
   {
     expanded: "TIMELESS",
-    img: "../temp.gif",
+    img: "Expanded Releases/timeless.jpg",
     tracks: [
       "I Am You",
       "Tick Tick Bang",
