@@ -24,11 +24,6 @@ burialDataset.versions[burialDatasetVersion].options = [
         key: "GHOST_EP",
         checked: true,
       },
-      {
-        name: "Archangel",
-        key: "ARCHANGEL",
-        checked: true,
-      },
       { name: "Untrue", key: "UNTRUE", checked: true },
       {
         name: "Ghost Hardware",
@@ -110,11 +105,6 @@ burialDataset.versions[burialDatasetVersion].options = [
         checked: true,
       },
       {
-        name: "Chemz",
-        key: "CHEMZ_SINGLE",
-        checked: true,
-      },
-      {
         name: "Shock Power of Love (w/ Blackdown)",
         key: "SHOCK_POWER",
         checked: true,
@@ -154,7 +144,7 @@ burialDataset.versions[burialDatasetVersion].options = [
 burialDataset.versions[burialDatasetVersion].songData = [
   {
     album: "SLB",
-    img: "../temp.gif",
+    img: "Albums/slb.jpg",
     tracks: [
       "South London Boroughs",
       "Southern Comfort",
@@ -164,7 +154,7 @@ burialDataset.versions[burialDatasetVersion].songData = [
   },
   {
     album: "BURIAL",
-    img: "../temp.gif",
+    img: "Albums/burial.jpg",
     tracks: [
       "Untitled (Opening)",
       "Distant Lights",
@@ -183,27 +173,17 @@ burialDataset.versions[burialDatasetVersion].songData = [
   },
   {
     album: "DISTANT",
-    img: "../temp.gif",
-    tracks: [
-      "Distant Lights (w/ Kode9)",
-      "Distant Lights",
-      "Pirates",
-      "Gutted",
-    ],
+    img: "Albums/distant.jpg",
+    tracks: ["Distant Lights (Kode9 Remix)", "Pirates", "Gutted"],
   },
   {
     album: "GHOST_EP",
-    img: "../temp.gif",
+    img: "Albums/ghost_ep.jpg",
     tracks: ["Ghost Hardware", "Shutta", "Exit Woundz"],
   },
   {
-    album: "ARCHANGEL",
-    img: "../temp.gif",
-    tracks: ["Archangel"],
-  },
-  {
     album: "UNTRUE",
-    img: "../temp.gif",
+    img: "Albums/untrue.jpg",
     tracks: [
       "Untitled (Intro)",
       "Archangel",
@@ -221,18 +201,13 @@ burialDataset.versions[burialDatasetVersion].songData = [
     ],
   },
   {
-    album: "GHOST_SINGLE",
-    img: "../temp.gif",
-    tracks: ["Ghost Hardware"],
-  },
-  {
     album: "MOTH_WOLF",
-    img: "../temp.gif",
+    img: "Albums/moth_wolf.jpg",
     tracks: ["Moth (w/ Four Tet)", "Wolf Cub (w/ Four Tet)"],
   },
   {
     album: "EGO_MIRROR",
-    img: "../temp.gif",
+    img: "Albums/ego_mirror.jpg",
     tracks: [
       "Ego (w/ Four Tet, Thom Yorke)",
       "Mirror (w/ Four Tet, Thom Yorke)",
@@ -240,12 +215,12 @@ burialDataset.versions[burialDatasetVersion].songData = [
   },
   {
     album: "STREET_HALO",
-    img: "../temp.gif",
+    img: "Albums/street_halo.jpg",
     tracks: ["Street Halo", "NYC", "Stolen Dog"],
   },
   {
     album: "FOUR_WALLS",
-    img: "../temp.gif",
+    img: "Albums/four_walls.jpg",
     tracks: [
       "Four Walls (w/ Massive Attack, Hope Sandoval)",
       "Paradise Circus (w/ Massive Attack, Hope Sandoval)",
@@ -253,72 +228,72 @@ burialDataset.versions[burialDatasetVersion].songData = [
   },
   {
     album: "KINDRED",
-    img: "../temp.gif",
+    img: "Albums/kindred.jpg",
     tracks: ["Kindred", "Loner", "Ashtray Wasp"],
   },
   {
     album: "NOVA",
-    img: "../temp.gif",
+    img: "Albums/nova.jpg",
     tracks: ["Nova (w/ Four Tet)"],
   },
   {
     album: "TRUANT",
-    img: "../temp.gif",
+    img: "Albums/truant.jpg",
     tracks: ["Truant", "Rough Sleeper"],
   },
   {
     album: "RIVAL",
-    img: "../temp.gif",
+    img: "Albums/rival.jpg",
     tracks: ["Rival Dealer", "Hiders", "Come Down to Us"],
   },
   {
     album: "TEMPLE_SLEEPER",
-    img: "../temp.gif",
+    img: "Albums/temple_sleeper.jpg",
     tracks: ["Temple Sleeper"],
   },
   {
     album: "SWEETZ",
-    img: "../temp.gif",
+    img: "Albums/sweetz.jpg",
     tracks: ["Sweetz (w/ Zomby)"],
   },
   {
     album: "YOUNG_DEATH",
-    img: "../temp.gif",
+    img: "Albums/young_death.jpg",
     tracks: ["Young Death", "Nightmarket"],
   },
   {
     album: "SUBTEMPLE",
-    img: "../temp.gif",
+    img: "Albums/subtemple.jpg",
     tracks: ["Subtemple", "Beachfires"],
   },
   {
     album: "RODENT",
-    img: "../temp.gif",
+    img: "Albums/rodent.jpg",
     tracks: ["Rodent"],
   },
   {
     album: "PRE_DAWN",
-    img: "../temp.gif",
+    img: "Albums/pre_dawn.jpg",
     tracks: ["Pre Dawn", "Indoors"],
   },
   {
     album: "FOG_SHRINE",
-    img: "../temp.gif",
+    img: "Albums/fog_shrine.jpg",
     tracks: ["Fog (w/ The Bug)", "Shrine (w/ The Bug)"],
   },
   {
     album: "CLAUSTRO",
-    img: "../temp.gif",
+    img: "Albums/claustro.jpg",
     tracks: ["Claustro", "State Forest"],
   },
   {
     album: "DIVE_RAIN",
-    img: "../temp.gif",
+    img: "Albums/dive_rain.jpg",
     tracks: ["Dive (w/ The Bug)", "Rain (w/ The Bug)"],
   },
   {
     album: "HER_REVOLUTION",
-    img: "../temp.gif",
+    img: "Albums/her_revolution.jpg",
     tracks: [
       "Her Revolution (w/ Four Tet, Thom Yorke)",
       "His Rope (w/ Four Tet, Thom Yorke)",
@@ -326,22 +301,22 @@ burialDataset.versions[burialDatasetVersion].songData = [
   },
   {
     album: "CHEMZ_SINGLE",
-    img: "../temp.gif",
+    img: "Albums/chemz.jpg",
     tracks: ["Chemz"],
   },
   {
     album: "SHOCK_POWER",
-    img: "../temp.gif",
+    img: "Albums/shock_power.jpg",
     tracks: ["Dark Gethsemane", "Space Cadet"],
   },
   {
     album: "CHEMZ_DOLPHINZ",
-    img: "../temp.gif",
+    img: "Albums/chemz_dolphinz.jpg",
     tracks: ["Chemz", "Dolphinz"],
   },
   {
     album: "ANTIDAWN",
-    img: "../temp.gif",
+    img: "Albums/antidawn.jpg",
     tracks: [
       "Strange Neighbourhood",
       "Antidawn",
@@ -352,32 +327,32 @@ burialDataset.versions[burialDatasetVersion].songData = [
   },
   {
     album: "STREETLANDS",
-    img: "../temp.gif",
+    img: "Albums/streetlands.jpg",
     tracks: ["Hospital Chapel", "Streetlands", "Exokind"],
   },
   {
     album: "UNKNOWN_SUMMER",
-    img: "../temp.gif",
+    img: "Albums/unknown_summer.jpg",
     tracks: ["Unknown Summer"],
   },
   {
     album: "DREAMFEAR",
-    img: "../temp.gif",
+    img: "Albums/dreamfear.jpg",
     tracks: ["Dreamfear", "Boy Sent From Above"],
   },
   {
     album: "PHONEGLOW",
-    img: "../temp.gif",
+    img: "Albums/phoneglow.jpg",
     tracks: ["Phoneglow"],
   },
   {
     album: "COMAFIELDS",
-    img: "../temp.gif",
+    img: "Albums/comafields.jpg",
     tracks: ["Comafields", "Imaginary Festival"],
   },
   {
     album: "SHY_OCCULT",
-    img: "../temp.gif",
+    img: "Albums/shy_occult.jpg",
     tracks: ["Shy Occult", "Laters"],
   },
 ];
