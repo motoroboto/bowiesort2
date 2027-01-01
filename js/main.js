@@ -152,16 +152,21 @@ function getAlbumModeCandidates(selectedOnly = false) {
 }
 
 function updateSortModeControls() {
-  const toggle = document.getElementById("album-mode-toggle");
-  if (!toggle) return;
+  const toggles = document.querySelectorAll('input[name="sort-mode"]');
+  if (toggles.length === 0) return;
 
   const albumModeAvailable = getAlbumModeCandidates().candidates.length >= 2;
   const isLocked = Boolean(timestamp);
-  toggle.checked = sortMode === "albums";
-  toggle.disabled = isLocked || !albumModeAvailable;
-  toggle.title = albumModeAvailable
-    ? "Choose whether to rank songs or albums"
-    : "Album mode is not available for this artist yet.";
+  toggles.forEach((toggle) => {
+    toggle.checked = toggle.value === sortMode;
+    toggle.disabled =
+      isLocked || (toggle.value === "albums" && !albumModeAvailable);
+    toggle.title = toggle.value === "albums"
+      ? albumModeAvailable
+        ? "Rank albums"
+        : "Album mode is not available for this artist yet."
+      : "Rank songs";
+  });
 
   options
     .filter((option) => !("sub" in option))
@@ -172,16 +177,20 @@ function updateSortModeControls() {
 }
 
 function initializeSortMode() {
-  const toggle = document.getElementById("album-mode-toggle");
-  toggle.addEventListener("change", () => {
-    if (timestamp) {
-      toggle.checked = sortMode === "albums";
-      return;
-    }
-    sortMode = toggle.checked ? "albums" : "songs";
-    updateSortModeControls();
+  const toggles = document.querySelectorAll('input[name="sort-mode"]');
+  toggles.forEach((toggle) => {
+    toggle.addEventListener("change", () => {
+      if (timestamp) {
+        updateSortModeControls();
+        return;
+      }
+      sortMode = toggle.value;
+      updateSortModeControls();
+    });
   });
-  updateSortModeControls();
+  if (toggles.length > 0) {
+    updateSortModeControls();
+  }
 }
 
 /** Initialize script. */
@@ -190,7 +199,14 @@ function init() {
   initializeSortMode();
 
   /** Define button behavior. */
-  document.getElementById("start-button").addEventListener("click", start);
+  const primaryActionButton = document.getElementById("start-button");
+  primaryActionButton.addEventListener("click", () => {
+    if (primaryActionButton.dataset.action === "tie") {
+      pick("tie");
+    } else {
+      start();
+    }
+  });
   document
     .getElementById("load-button")
     .addEventListener("click", loadProgress);
@@ -208,9 +224,6 @@ function init() {
     .querySelector(".right.sort.text")
     .addEventListener("click", () => pick("right"));
 
-  document
-    .getElementById("tie-button")
-    .addEventListener("click", () => pick("tie"));
   document.getElementById("undo-button").addEventListener("click", undo);
   document
     .getElementById("save-button")
@@ -519,6 +532,7 @@ function start() {
     .forEach((cb) => (cb.disabled = true));
 
   document.getElementById("start-buttons").style.display = "none";
+  document.getElementById("start-button").disabled = true;
   // document.getElementById("the-start-buttons").style.display = "none";
   document.querySelector(".progress").style.display = "block";
   document.querySelector(".progressbar").style.display = "block";
@@ -528,8 +542,15 @@ function start() {
 
   preloadImages().then(() => {
     loading = false;
+    const primaryActionButton = document.getElementById("start-button");
+    const tieButtonImage = document.createElement("img");
+    tieButtonImage.src = "assets/tie%20button.png";
+    tieButtonImage.alt = "Tie";
+    primaryActionButton.dataset.action = "tie";
+    primaryActionButton.replaceChildren(tieButtonImage);
+    primaryActionButton.disabled = false;
     document.getElementById("starting-line").style.display = "none";
-    document.getElementById("sorting-buttons").style.display = "block";
+    document.getElementById("sorting-buttons").style.display = "flex";
     document
       .querySelectorAll(".sort.image")
       .forEach((el) => (el.style.borderRadius = ".25em .25em 0 0"));
