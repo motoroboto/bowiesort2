@@ -65,7 +65,7 @@ talkingHeadsDataset.versions[talkingHeadsDatasetVersion].options = [
 talkingHeadsDataset.versions[talkingHeadsDatasetVersion].songData = [
   {
     album: "TH77",
-    img: "../temp.gif",
+    img: "Albums/th77.jpg",
     tracks: [
       "Uh-Oh, Love Comes to Town",
       "New Feeling",
@@ -93,7 +93,7 @@ talkingHeadsDataset.versions[talkingHeadsDatasetVersion].songData = [
   },
   {
     album: "MSABF",
-    img: "../temp.gif",
+    img: "Albums/msabf.jpg",
     tracks: [
       "Thank You for Sending Me an Angel",
       "With Our Love",
@@ -126,7 +126,7 @@ talkingHeadsDataset.versions[talkingHeadsDatasetVersion].songData = [
   },
   {
     album: "FOM",
-    img: "../temp.gif",
+    img: "Albums/fom.jpg",
     tracks: [
       "I Zimbra",
       "Mind",
@@ -152,7 +152,7 @@ talkingHeadsDataset.versions[talkingHeadsDatasetVersion].songData = [
   },
   {
     album: "RIL",
-    img: "../temp.gif",
+    img: "Albums/ril.jpg",
     tracks: [
       "Born Under Punches (The Heat Goes On)",
       "Crosseyed and Painless",
@@ -170,7 +170,7 @@ talkingHeadsDataset.versions[talkingHeadsDatasetVersion].songData = [
   },
   {
     album: "SIT",
-    img: "../temp.gif",
+    img: "Albums/sit.jpg",
     tracks: [
       "Burning Down the House",
       "Making Flippy Floppy",
@@ -190,7 +190,7 @@ talkingHeadsDataset.versions[talkingHeadsDatasetVersion].songData = [
   },
   {
     album: "LC",
-    img: "../temp.gif",
+    img: "Albums/lc.jpg",
     tracks: [
       "And She Was",
       "Give Me Back My Name",
@@ -212,7 +212,7 @@ talkingHeadsDataset.versions[talkingHeadsDatasetVersion].songData = [
   },
   {
     album: "TS",
-    img: "../temp.gif",
+    img: "Albums/ts.jpg",
     tracks: [
       "Love for Sale",
       "Puzzlin' Evidence",
@@ -236,7 +236,7 @@ talkingHeadsDataset.versions[talkingHeadsDatasetVersion].songData = [
   },
   {
     album: "NAKED",
-    img: "../temp.gif",
+    img: "Albums/naked.jpg",
     tracks: [
       "Blind",
       "Mr. Jones",
@@ -254,7 +254,7 @@ talkingHeadsDataset.versions[talkingHeadsDatasetVersion].songData = [
   },
   {
     expanded: "SMS",
-    img: "../temp.gif",
+    img: "Expanded Releases/sms.jpg",
     tracks: [
       "Psycho Killer (Live)",
       "Heaven (Live)",
@@ -281,7 +281,7 @@ talkingHeadsDataset.versions[talkingHeadsDatasetVersion].songData = [
   },
   {
     expanded: "BRO",
-    img: "../temp.gif",
+    img: "Expanded Releases/bro.jpg",
     tracks: [
       "I Want to Live",
       "New Feeling (Alternate Version)",
@@ -311,7 +311,7 @@ talkingHeadsDataset.versions[talkingHeadsDatasetVersion].songData = [
   },
   {
     expanded: "NTJH",
-    img: "../temp.gif",
+    img: "Expanded Releases/ntjh.jpg",
     tracks: [
       "Damage I've Done",
       "The King Is Gone",

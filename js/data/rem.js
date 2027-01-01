@@ -53,7 +53,7 @@ remDataset.versions[remDatasetVersion].options = [
 remDataset.versions[remDatasetVersion].songData = [
   {
     album: "MUR",
-    img: "Albums/temp.gif",
+    img: "Albums/mur.jpg",
     tracks: [
       "Radio Free Europe",
       "Pilgrimage",
@@ -71,7 +71,7 @@ remDataset.versions[remDatasetVersion].songData = [
   },
   {
     album: "REC",
-    img: "Albums/temp.gif",
+    img: "Albums/rec.jpg",
     tracks: [
       "Harborcoat",
       "7 Chinese Bros.",
@@ -87,7 +87,7 @@ remDataset.versions[remDatasetVersion].songData = [
   },
   {
     album: "FOTR",
-    img: "Albums/temp.gif",
+    img: "Albums/fotr.jpg",
     tracks: [
       "Feeling Gravitys Pull",
       "Maps and Legends",
@@ -104,7 +104,7 @@ remDataset.versions[remDatasetVersion].songData = [
   },
   {
     album: "LRP",
-    img: "Albums/temp.gif",
+    img: "Albums/lrp.jpg",
     tracks: [
       "Begin the Begin",
       "These Days",
@@ -122,7 +122,7 @@ remDataset.versions[remDatasetVersion].songData = [
   },
   {
     album: "DOC",
-    img: "Albums/temp.gif",
+    img: "Albums/doc.jpg",
     tracks: [
       "Finest Worksong",
       "Welcome to the Occupation",
@@ -139,7 +139,7 @@ remDataset.versions[remDatasetVersion].songData = [
   },
   {
     album: "GRE",
-    img: "Albums/temp.gif",
+    img: "Albums/gre.jpg",
     tracks: [
       "Pop Song 89",
       "Get Up",
@@ -156,7 +156,7 @@ remDataset.versions[remDatasetVersion].songData = [
   },
   {
     album: "OOT",
-    img: "Albums/temp.gif",
+    img: "Albums/oot.jpg",
     tracks: [
       "Radio Song",
       "Losing My Religion",
@@ -173,7 +173,7 @@ remDataset.versions[remDatasetVersion].songData = [
   },
   {
     album: "AFTP",
-    img: "Albums/temp.gif",
+    img: "Albums/aftp.jpg",
     tracks: [
       "Drive",
       "Try Not to Breathe",
@@ -191,7 +191,7 @@ remDataset.versions[remDatasetVersion].songData = [
   },
   {
     album: "MON",
-    img: "Albums/temp.gif",
+    img: "Albums/mon.jpg",
     tracks: [
       "What's the Frequency, Kenneth?",
       "Crush with Eyeliner",
@@ -209,7 +209,7 @@ remDataset.versions[remDatasetVersion].songData = [
   },
   {
     album: "NAIHF",
-    img: "Albums/temp.gif",
+    img: "Albums/naihf.jpg",
     tracks: [
       "How the West Was Won and Where It Got Us",
       "The Wake-Up Bomb",
@@ -229,7 +229,7 @@ remDataset.versions[remDatasetVersion].songData = [
   },
   {
     album: "UP",
-    img: "Albums/temp.gif",
+    img: "Albums/up.jpg",
     tracks: [
       "Airportman",
       "Lotus",
@@ -250,7 +250,7 @@ remDataset.versions[remDatasetVersion].songData = [
   },
   {
     album: "REV",
-    img: "Albums/temp.gif",
+    img: "Albums/rev.jpg",
     tracks: [
       "The Lifting",
       "I've Been High",
@@ -268,7 +268,7 @@ remDataset.versions[remDatasetVersion].songData = [
   },
   {
     album: "ATS",
-    img: "Albums/temp.gif",
+    img: "Albums/ats.jpg",
     tracks: [
       "Leaving New York",
       "Electron Blue",
@@ -287,7 +287,7 @@ remDataset.versions[remDatasetVersion].songData = [
   },
   {
     album: "ACC",
-    img: "Albums/temp.gif",
+    img: "Albums/acc.jpg",
     tracks: [
       "Living Well Is the Best Revenge",
       "Man-Sized Wreath",
@@ -304,7 +304,7 @@ remDataset.versions[remDatasetVersion].songData = [
   },
   {
     album: "CIN",
-    img: "Albums/temp.gif",
+    img: "Albums/cin.jpg",
     tracks: [
       "Discoverer",
       "All the Best",

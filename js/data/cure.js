@@ -2,6 +2,7 @@ const cureDatasetVersion = "0.1";
 const cureDataset = (dataSet["cure"] = {
   name: "The Cure Songs",
   artist: "The Cure",
+  assetFolder: "Cure",
   versions: { [cureDatasetVersion]: {} },
 });
 
@@ -72,7 +73,7 @@ cureDataset.versions[cureDatasetVersion].options = [
 cureDataset.versions[cureDatasetVersion].songData = [
   {
     album: "TIB",
-    img: "../temp.gif",
+    img: "Albums/TIB.jpg",
     tracks: [
       "10:15 Saturday Night",
       "Accuracy",
@@ -111,7 +112,7 @@ cureDataset.versions[cureDatasetVersion].songData = [
   },
   {
     album: "SS",
-    img: "../temp.gif",
+    img: "Albums/SS.jpg",
     tracks: [
       { name: "A Reflection", opts: { instrumental: true } },
       "Play for Today",
@@ -151,7 +152,7 @@ cureDataset.versions[cureDatasetVersion].songData = [
   },
   {
     album: "FAITH",
-    img: "../temp.gif",
+    img: "Albums/FAITH.jpg",
     tracks: [
       "The Holy Hour",
       "Primary",
@@ -184,7 +185,7 @@ cureDataset.versions[cureDatasetVersion].songData = [
   },
   {
     album: "PORN",
-    img: "../temp.gif",
+    img: "Albums/PORN.jpg",
     tracks: [
       "One Hundred Years",
       "A Short Term Effect",
@@ -215,7 +216,7 @@ cureDataset.versions[cureDatasetVersion].songData = [
   },
   {
     album: "TOP",
-    img: "../temp.gif",
+    img: "Albums/TOP.jpg",
     tracks: [
       "Shake Dog Shake",
       "Birdmad Girl",
@@ -248,7 +249,7 @@ cureDataset.versions[cureDatasetVersion].songData = [
   },
   {
     album: "HOTD",
-    img: "../temp.gif",
+    img: "Albums/HOTD.jpg",
     tracks: [
       "In Between Days",
       "Kyoto Song",
@@ -294,7 +295,7 @@ cureDataset.versions[cureDatasetVersion].songData = [
   },
   {
     album: "KMKMKM",
-    img: "../temp.gif",
+    img: "Albums/KMKMKM.jpg",
     tracks: [
       "The Kiss",
       "Catch",
@@ -336,7 +337,7 @@ cureDataset.versions[cureDatasetVersion].songData = [
   },
   {
     album: "DIS",
-    img: "../temp.gif",
+    img: "Albums/DIS.jpg",
     tracks: [
       "Plainsong",
       "Pictures of You",
@@ -408,7 +409,7 @@ cureDataset.versions[cureDatasetVersion].songData = [
   },
   {
     album: "WISH",
-    img: "../temp.gif",
+    img: "Albums/WISH.jpg",
     tracks: [
       "Open",
       "High",
@@ -474,7 +475,7 @@ cureDataset.versions[cureDatasetVersion].songData = [
   },
   {
     album: "WMS",
-    img: "../temp.gif",
+    img: "Albums/WMS.jpg",
     tracks: [
       "Want",
       "Club America",
@@ -495,7 +496,7 @@ cureDataset.versions[cureDatasetVersion].songData = [
   },
   {
     album: "BLOOD",
-    img: "../temp.gif",
+    img: "Albums/BLOOD.jpg",
     tracks: [
       "Out of This World",
       "Watching Me Fall",
@@ -512,7 +513,7 @@ cureDataset.versions[cureDatasetVersion].songData = [
   },
   {
     album: "CURE",
-    img: "../temp.gif",
+    img: "Albums/CURE.jpg",
     tracks: [
       "Lost",
       "Labyrinth",
@@ -533,7 +534,7 @@ cureDataset.versions[cureDatasetVersion].songData = [
   },
   {
     album: "DREAM",
-    img: "../temp.gif",
+    img: "Albums/DREAM.jpg",
     tracks: [
       "Underneath the Stars",
       "The Only One",
@@ -552,7 +553,7 @@ cureDataset.versions[cureDatasetVersion].songData = [
   },
   {
     album: "SOLW",
-    img: "../temp.gif",
+    img: "Albums/SOLW.jpg",
     tracks: [
       "Alone",
       "And Nothing Is Forever",
@@ -566,7 +567,7 @@ cureDataset.versions[cureDatasetVersion].songData = [
   },
   {
     expanded: "BDC",
-    img: "../temp.gif",
+    img: "Expanded Releases/BDC.jpg",
     tracks: [
       "Boys Don't Cry",
       "Plastic Passion",
@@ -585,7 +586,7 @@ cureDataset.versions[cureDatasetVersion].songData = [
   },
   {
     expanded: "MIXEDUP",
-    img: "../temp.gif",
+    img: "Expanded Releases/MIXEDUP.jpg",
     tracks: [
       "Lullaby (Extended Mix)",
       "Close to Me (Closer Mix)",
@@ -614,7 +615,7 @@ cureDataset.versions[cureDatasetVersion].songData = [
   },
   {
     expanded: "TORNDOWN",
-    img: "../temp.gif",
+    img: "Expanded Releases/TORNDOWN.jpg",
     tracks: [
       "Three Imaginary Boys (Help Me Mix)",
       "M (Attack Mix)",
@@ -636,7 +637,7 @@ cureDataset.versions[cureDatasetVersion].songData = [
   },
   {
     expanded: "MIXESLOST",
-    img: "../temp.gif",
+    img: "Expanded Releases/MIXESLOST.jpg",
     tracks: [
       "I Can Never Say Goodbye (Paul Oakenfold Cinematic Remix)",
       "Endsong (Orbital Remix)",
