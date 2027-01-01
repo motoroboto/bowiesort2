@@ -100,7 +100,8 @@ bruceSpringsteenDataset.versions[bruceSpringsteenDatasetVersion].options = [
         tooltip: "From Tracks II: The Lost Albums",
         checked: false,
       },
-      { name: "Nebraska '82", key: "NEB82", checked: false },
+      { name: "Nebraska '82 Outtakes", key: "NEB82", checked: false },
+      { name: "Electric Nebraska", key: "ELECTRIC", checker: false },
     ],
   },
   {
@@ -133,7 +134,7 @@ bruceSpringsteenDataset.versions[bruceSpringsteenDatasetVersion].options = [
 bruceSpringsteenDataset.versions[bruceSpringsteenDatasetVersion].songData = [
   {
     album: "GREET",
-    img: "Albums/temp.gif",
+    img: "Albums/greet.jpg",
     tracks: [
       "Blinded by the Light",
       "Growin' Up",
@@ -148,7 +149,7 @@ bruceSpringsteenDataset.versions[bruceSpringsteenDatasetVersion].songData = [
   },
   {
     album: "WILD",
-    img: "Albums/temp.gif",
+    img: "Albums/wild.jpg",
     tracks: [
       "The E Street Shuffle",
       "4th of July, Asbury Park (Sandy)",
@@ -161,7 +162,7 @@ bruceSpringsteenDataset.versions[bruceSpringsteenDatasetVersion].songData = [
   },
   {
     album: "BTR",
-    img: "Albums/temp.gif",
+    img: "Albums/btr.jpg",
     tracks: [
       "Thunder Road",
       "Tenth Avenue Freeze-Out",
@@ -175,7 +176,7 @@ bruceSpringsteenDataset.versions[bruceSpringsteenDatasetVersion].songData = [
   },
   {
     album: "DARK",
-    img: "Albums/temp.gif",
+    img: "Albums/dark.jpg",
     tracks: [
       "Badlands",
       "Adam Raised a Cain",
@@ -191,7 +192,7 @@ bruceSpringsteenDataset.versions[bruceSpringsteenDatasetVersion].songData = [
   },
   {
     album: "RIVER",
-    img: "Albums/temp.gif",
+    img: "Albums/river.jpg",
     tracks: [
       "The Ties That Bind",
       "Sherry Darling",
@@ -217,7 +218,7 @@ bruceSpringsteenDataset.versions[bruceSpringsteenDatasetVersion].songData = [
   },
   {
     album: "NEBRASKA",
-    img: "Albums/temp.gif",
+    img: "Albums/nebraska.jpg",
     tracks: [
       "Nebraska",
       "Atlantic City",
@@ -233,7 +234,7 @@ bruceSpringsteenDataset.versions[bruceSpringsteenDatasetVersion].songData = [
   },
   {
     album: "BITUSA",
-    img: "Albums/temp.gif",
+    img: "Albums/bitusa.jpg",
     tracks: [
       "Born in the U.S.A.",
       "Cover Me",
@@ -251,7 +252,7 @@ bruceSpringsteenDataset.versions[bruceSpringsteenDatasetVersion].songData = [
   },
   {
     album: "TOL",
-    img: "Albums/temp.gif",
+    img: "Albums/tol.jpg",
     tracks: [
       "Ain't Got You",
       "Tougher Than the Rest",
@@ -269,7 +270,7 @@ bruceSpringsteenDataset.versions[bruceSpringsteenDatasetVersion].songData = [
   },
   {
     album: "HUMAN",
-    img: "Albums/temp.gif",
+    img: "Albums/human.jpg",
     tracks: [
       "Human Touch",
       "Soul Driver",
@@ -289,7 +290,7 @@ bruceSpringsteenDataset.versions[bruceSpringsteenDatasetVersion].songData = [
   },
   {
     album: "LUCKY",
-    img: "Albums/temp.gif",
+    img: "Albums/lucky.jpg",
     tracks: [
       "Better Days",
       "Lucky Town",
@@ -305,7 +306,7 @@ bruceSpringsteenDataset.versions[bruceSpringsteenDatasetVersion].songData = [
   },
   {
     album: "TOMJOAD",
-    img: "Albums/temp.gif",
+    img: "Albums/tomjoad.jpg",
     tracks: [
       "The Ghost of Tom Joad",
       "Straight Time",
@@ -323,7 +324,7 @@ bruceSpringsteenDataset.versions[bruceSpringsteenDatasetVersion].songData = [
   },
   {
     album: "RISING",
-    img: "Albums/temp.gif",
+    img: "Albums/rising.jpg",
     tracks: [
       "Lonesome Day",
       "Into the Fire",
@@ -344,7 +345,7 @@ bruceSpringsteenDataset.versions[bruceSpringsteenDatasetVersion].songData = [
   },
   {
     album: "DUST",
-    img: "Albums/temp.gif",
+    img: "Albums/dust.jpg",
     tracks: [
       "Devils & Dust",
       "All the Way Home",
@@ -362,7 +363,7 @@ bruceSpringsteenDataset.versions[bruceSpringsteenDatasetVersion].songData = [
   },
   {
     album: "MAGIC",
-    img: "Albums/temp.gif",
+    img: "Albums/magic.jpg",
     tracks: [
       "Radio Nowhere",
       "You'll Be Comin' Down",
@@ -383,7 +384,7 @@ bruceSpringsteenDataset.versions[bruceSpringsteenDatasetVersion].songData = [
   },
   {
     album: "WORKING",
-    img: "Albums/temp.gif",
+    img: "Albums/working.jpg",
     tracks: [
       "Outlaw Pete",
       "My Lucky Day",
@@ -405,7 +406,7 @@ bruceSpringsteenDataset.versions[bruceSpringsteenDatasetVersion].songData = [
   },
   {
     album: "WRECKING",
-    img: "Albums/temp.gif",
+    img: "Albums/wrecking.jpg",
     tracks: [
       "We Take Care of Our Own",
       "Easy Money",
@@ -432,7 +433,7 @@ bruceSpringsteenDataset.versions[bruceSpringsteenDatasetVersion].songData = [
   },
   {
     album: "HIGHHOPES",
-    img: "Albums/temp.gif",
+    img: "Albums/highhopes.jpg",
     tracks: [
       {
         name: "High Hopes (2014 Version)",
@@ -459,7 +460,7 @@ bruceSpringsteenDataset.versions[bruceSpringsteenDatasetVersion].songData = [
   },
   {
     album: "WESTERN",
-    img: "Albums/temp.gif",
+    img: "Albums/western.jpg",
     tracks: [
       "Hitch Hikin'",
       "The Wayfarer",
@@ -478,7 +479,7 @@ bruceSpringsteenDataset.versions[bruceSpringsteenDatasetVersion].songData = [
   },
   {
     album: "LETTER",
-    img: "Albums/temp.gif",
+    img: "Albums/letter.jpg",
     tracks: [
       "One Minute You're Here",
       "Letter to You",
@@ -496,7 +497,7 @@ bruceSpringsteenDataset.versions[bruceSpringsteenDatasetVersion].songData = [
   },
   {
     expanded: "TRACKS",
-    img: "Albums/temp.gif",
+    img: "Expanded Releases/tracks.jpg",
     tracks: [
       {
         name: "Mary Queen of Arkansas (Demo Version)",
@@ -586,7 +587,7 @@ bruceSpringsteenDataset.versions[bruceSpringsteenDatasetVersion].songData = [
   },
   {
     expanded: "TRACKS18",
-    img: "Albums/temp.gif",
+    img: "Expanded Releases/tracks18.jpg",
     tracks: [
       { name: "Growin' Up (Demo Version)", opts: { demoAlt: true } },
       "Seaside Bar Song",
@@ -616,7 +617,7 @@ bruceSpringsteenDataset.versions[bruceSpringsteenDatasetVersion].songData = [
   },
   {
     expanded: "SEGER",
-    img: "Albums/temp.gif",
+    img: "Expanded Releases/seger.jpg",
     opts: { cover: true },
     tracks: [
       "Old Dan Tucker",
@@ -636,7 +637,7 @@ bruceSpringsteenDataset.versions[bruceSpringsteenDatasetVersion].songData = [
   },
   {
     expanded: "PROMISE",
-    img: "Albums/temp.gif",
+    img: "Expanded Releases/promise.jpg",
     tracks: [
       { name: "Racing in the Street ('78)", opts: { demoAlt: true } },
       "Gotta Get That Feeling",
@@ -670,7 +671,7 @@ bruceSpringsteenDataset.versions[bruceSpringsteenDatasetVersion].songData = [
   },
   {
     expanded: "TIES",
-    img: "Albums/temp.gif",
+    img: "Expanded Releases/ties.jpg",
     tracks: [
       "The Ties That Bind",
       "Cindy",
@@ -689,7 +690,7 @@ bruceSpringsteenDataset.versions[bruceSpringsteenDatasetVersion].songData = [
   },
   {
     expanded: "STRONG",
-    img: "Albums/temp.gif",
+    img: "Expanded Releases/strong.jpg",
     opts: { cover: true },
     tracks: [
       "Only the Strong Survive",
@@ -711,7 +712,7 @@ bruceSpringsteenDataset.versions[bruceSpringsteenDatasetVersion].songData = [
   },
   {
     expanded: ["TRACKSII", "LA83"],
-    img: "Albums/temp.gif",
+    img: "Expanded Releases/la83.jpg",
     tracks: [
       {
         name: "Follow That Dream",
@@ -741,7 +742,7 @@ bruceSpringsteenDataset.versions[bruceSpringsteenDatasetVersion].songData = [
   },
   {
     expanded: ["TRACKSII", "PHILLY"],
-    img: "Albums/temp.gif",
+    img: "Expanded Releases/philly.jpg",
     tracks: [
       "Blind Spot",
       "Maybe I Don't Know You",
@@ -760,7 +761,7 @@ bruceSpringsteenDataset.versions[bruceSpringsteenDatasetVersion].songData = [
   },
   {
     expanded: ["TRACKSII", "FAITHLESS"],
-    img: "Albums/temp.gif",
+    img: "Expanded Releases/faithless.jpg",
     tracks: [
       {
         name: "The Desert",
@@ -786,7 +787,7 @@ bruceSpringsteenDataset.versions[bruceSpringsteenDatasetVersion].songData = [
   },
   {
     expanded: ["TRACKSII", "NASHVILLE"],
-    img: "Albums/temp.gif",
+    img: "Expanded Releases/nashville.jpg",
     tracks: [
       "Repo Man",
       "Tiger Rose",
@@ -813,7 +814,7 @@ bruceSpringsteenDataset.versions[bruceSpringsteenDatasetVersion].songData = [
   },
   {
     expanded: ["TRACKSII", "INYO"],
-    img: "Albums/temp.gif",
+    img: "Expanded Releases/inyo.jpg",
     tracks: [
       "Inyo",
       "Indian Town",
@@ -829,7 +830,7 @@ bruceSpringsteenDataset.versions[bruceSpringsteenDatasetVersion].songData = [
   },
   {
     expanded: ["TRACKSII", "TWILIGHT"],
-    img: "Albums/temp.gif",
+    img: "Expanded Releases/twilight.jpg",
     tracks: [
       "Sunday Love",
       "Late in the Evening",
@@ -847,7 +848,7 @@ bruceSpringsteenDataset.versions[bruceSpringsteenDatasetVersion].songData = [
   },
   {
     expanded: ["TRACKSII", "PERFECT"],
-    img: "Albums/temp.gif",
+    img: "Expanded Releases/perfect.jpg",
     tracks: [
       "I'm Not Sleeping",
       "Idiot's Delight",
@@ -863,7 +864,7 @@ bruceSpringsteenDataset.versions[bruceSpringsteenDatasetVersion].songData = [
   },
   {
     expanded: "NEB82",
-    img: "Albums/temp.gif",
+    img: "Expanded Releases/neb82.jpg",
     tracks: [
       { name: "Born in the U.S.A. (1982 Demo)", opts: { demoAlt: true } },
       { name: "Losin' Kind (Nebraska Outtake)", opts: { demoAlt: true } },
@@ -877,6 +878,20 @@ bruceSpringsteenDataset.versions[bruceSpringsteenDatasetVersion].songData = [
       },
       { name: "On the Prowl (Nebraska Outtake)", opts: { demoAlt: true } },
       { name: "Gun in Every Home (Nebraska Outtake)", opts: { demoAlt: true } },
+    ],
+  },
+  {
+    expanded: "ELECTRIC",
+    img: "Expanded Releases/electric.jpg",
+    tracks: [
+      { name: "Nebraska (Electric)", opts: { demoAlt: true } },
+      { name: "Atlantic City (Electric)", opts: { demoAlt: true } },
+      { name: "Mansion On The Hill (Electric)", opts: { demoAlt: true } },
+      { name: "Johnny 99 (Electric)", opts: { demoAlt: true } },
+      { name: "Downbound Train (Electric)", opts: { demoAlt: true } },
+      { name: "Open All Night (Electric)", opts: { demoAlt: true } },
+      { name: "Born in the U.S.A. (Electric)", opts: { demoAlt: true } },
+      { name: "Reason to Believe (Electric)", opts: { demoAlt: true } },
     ],
   },
 ];
