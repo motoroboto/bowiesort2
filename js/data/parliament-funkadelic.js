@@ -6,83 +6,84 @@ const parliamentFunkadelicDataset = (dataSet["parliament-funkadelic"] = {
   versions: { [parliamentFunkadelicDatasetVersion]: {} },
 });
 
-parliamentFunkadelicDataset.versions[parliamentFunkadelicDatasetVersion].options =
-  [
-    {
-      name: "Filter by Albums",
-      key: "albums",
-      tooltip: "Check this to restrict to certain albums.",
-      checked: true,
-      sub: [
-        { name: "Funkadelic", key: "FUNK", checked: true },
-        { name: "Osmium", key: "OSM", checked: true },
-        {
-          name: "Free Your Mind... and Your Ass Will Follow",
-          key: "FYM",
-          checked: true,
-        },
-        { name: "Maggot Brain", key: "MAG", checked: true },
-        { name: "America Eats Its Young", key: "AEIY", checked: true },
-        { name: "Cosmic Slop", key: "CS", checked: true },
-        { name: "Up for the Down Stroke", key: "UFDS", checked: true },
-        {
-          name: "Standing on the Verge of Getting It On",
-          key: "SOV",
-          checked: true,
-        },
-        { name: "Chocolate City", key: "CC", checked: true },
-        { name: "Let's Take It to the Stage", key: "LTTTS", checked: true },
-        { name: "Mothership Connection", key: "MC", checked: true },
-        {
-          name: "The Clones of Dr. Funkenstein",
-          key: "CODF",
-          checked: true,
-        },
-        { name: "Tales of Kidd Funkadelic", key: "TKF", checked: true },
-        { name: "Hardcore Jollies", key: "HJ", checked: true },
-        {
-          name: "Funkentelechy vs. the Placebo Syndrome",
-          key: "FVS",
-          checked: true,
-        },
-        { name: "One Nation Under a Groove", key: "ONUG", checked: true },
-        { name: "Motor Booty Affair", key: "MBA", checked: true },
-        { name: "Uncle Jam Wants You", key: "UJWY", checked: true },
-        { name: "Gloryhallastoopid", key: "GHS", checked: true },
-        { name: "Trombipulation", key: "TROM", checked: true },
-        {
-          name: "The Electric Spanking of War Babies",
-          key: "ESWB",
-          checked: true,
-        },
-        { name: "By Way of the Drum", key: "BWOTD", checked: true },
-        {
-          name: "First Ya Gotta Shake the Gate",
-          key: "FYGSTG",
-          checked: true,
-        },
-        { name: "Medicaid Fraud Dogg", key: "MFD", checked: true },
-      ],
-    },
-    {
-      name: "Remove Covers",
-      key: "cover",
-      tooltip: "Check this to remove all covers.",
-      checked: false,
-    },
-    {
-      name: "Remove Instrumentals",
-      key: "instrumental",
-      tooltip: "Check this to remove all instrumentals.",
-      checked: false,
-    },
-  ];
+parliamentFunkadelicDataset.versions[
+  parliamentFunkadelicDatasetVersion
+].options = [
+  {
+    name: "Filter by Albums",
+    key: "albums",
+    tooltip: "Check this to restrict to certain albums.",
+    checked: true,
+    sub: [
+      { name: "Funkadelic", key: "FUNK", checked: true },
+      { name: "Osmium", key: "OSM", checked: true },
+      {
+        name: "Free Your Mind... and Your Ass Will Follow",
+        key: "FYM",
+        checked: true,
+      },
+      { name: "Maggot Brain", key: "MAG", checked: true },
+      { name: "America Eats Its Young", key: "AEIY", checked: true },
+      { name: "Cosmic Slop", key: "CS", checked: true },
+      { name: "Up for the Down Stroke", key: "UFDS", checked: true },
+      {
+        name: "Standing on the Verge of Getting It On",
+        key: "SOV",
+        checked: true,
+      },
+      { name: "Chocolate City", key: "CC", checked: true },
+      { name: "Let's Take It to the Stage", key: "LTTTS", checked: true },
+      { name: "Mothership Connection", key: "MC", checked: true },
+      {
+        name: "The Clones of Dr. Funkenstein",
+        key: "CODF",
+        checked: true,
+      },
+      { name: "Tales of Kidd Funkadelic", key: "TKF", checked: true },
+      { name: "Hardcore Jollies", key: "HJ", checked: true },
+      {
+        name: "Funkentelechy vs. the Placebo Syndrome",
+        key: "FVS",
+        checked: true,
+      },
+      { name: "One Nation Under a Groove", key: "ONUG", checked: true },
+      { name: "Motor Booty Affair", key: "MBA", checked: true },
+      { name: "Uncle Jam Wants You", key: "UJWY", checked: true },
+      { name: "Gloryhallastoopid", key: "GHS", checked: true },
+      { name: "Trombipulation", key: "TROM", checked: true },
+      {
+        name: "The Electric Spanking of War Babies",
+        key: "ESWB",
+        checked: true,
+      },
+      { name: "By Way of the Drum", key: "BWOTD", checked: true },
+      {
+        name: "First Ya Gotta Shake the Gate",
+        key: "FYGSTG",
+        checked: true,
+      },
+      { name: "Medicaid Fraud Dogg", key: "MFD", checked: true },
+    ],
+  },
+  {
+    name: "Remove Covers",
+    key: "cover",
+    tooltip: "Check this to remove all covers.",
+    checked: false,
+  },
+  {
+    name: "Remove Instrumentals",
+    key: "instrumental",
+    tooltip: "Check this to remove all instrumentals.",
+    checked: false,
+  },
+];
 parliamentFunkadelicDataset.versions[
   parliamentFunkadelicDatasetVersion
 ].songData = [
   {
     album: "FUNK",
-    img: "../temp.gif",
+    img: "Albums/funk.jpg",
     tracks: [
       "Mommy, What's a Funkadelic?",
       { name: "I'll Bet You", opts: { cover: true } },
@@ -95,7 +96,7 @@ parliamentFunkadelicDataset.versions[
   },
   {
     album: "OSM",
-    img: "../temp.gif",
+    img: "Albums/osm.jpg",
     tracks: [
       "I Call My Baby Pussycat",
       "Put Love in Your Life",
@@ -111,7 +112,7 @@ parliamentFunkadelicDataset.versions[
   },
   {
     album: "FYM",
-    img: "../temp.gif",
+    img: "Albums/fym.jpg",
     tracks: [
       "Free Your Mind and Your Ass Will Follow",
       "Friday Night, August 14th",
@@ -123,7 +124,7 @@ parliamentFunkadelicDataset.versions[
   },
   {
     album: "MAG",
-    img: "../temp.gif",
+    img: "Albums/mag.jpg",
     tracks: [
       {
         name: "Maggot Brain",
@@ -139,7 +140,7 @@ parliamentFunkadelicDataset.versions[
   },
   {
     album: "AEIY",
-    img: "../temp.gif",
+    img: "Albums/aeiy.jpg",
     tracks: [
       "You Hit the Nail on the Head",
       "If You Don't Like the Effects, Don't Produce the Cause",
@@ -159,7 +160,7 @@ parliamentFunkadelicDataset.versions[
   },
   {
     album: "CS",
-    img: "../temp.gif",
+    img: "Albums/cs.jpg",
     tracks: [
       "Nappy Dugout",
       "You Can't Miss What You Can't Measure",
@@ -174,7 +175,7 @@ parliamentFunkadelicDataset.versions[
   },
   {
     album: "UFDS",
-    img: "../temp.gif",
+    img: "Albums/ufds.jpg",
     tracks: [
       "Up for the Down Stroke",
       "Testify",
@@ -188,7 +189,7 @@ parliamentFunkadelicDataset.versions[
   },
   {
     album: "SOV",
-    img: "../temp.gif",
+    img: "Albums/sov.jpg",
     tracks: [
       "Red Hot Mama",
       "Alice in My Fantasies",
@@ -201,7 +202,7 @@ parliamentFunkadelicDataset.versions[
   },
   {
     album: "CC",
-    img: "../temp.gif",
+    img: "Albums/cc.jpg",
     tracks: [
       "Chocolate City",
       "Ride On",
@@ -216,7 +217,7 @@ parliamentFunkadelicDataset.versions[
   },
   {
     album: "LTTTS",
-    img: "../temp.gif",
+    img: "Albums/lttts.jpg",
     tracks: [
       "Good to Your Earhole",
       "Better by the Pound",
@@ -232,7 +233,7 @@ parliamentFunkadelicDataset.versions[
   },
   {
     album: "MC",
-    img: "../temp.gif",
+    img: "Albums/mc.jpg",
     tracks: [
       "P. Funk (Wants to Get Funked Up)",
       "Mothership Connection (Star Child)",
@@ -245,7 +246,7 @@ parliamentFunkadelicDataset.versions[
   },
   {
     album: "CODF",
-    img: "../temp.gif",
+    img: "Albums/codf.jpg",
     tracks: [
       "Prelude",
       "Gamin' on Ya",
@@ -260,7 +261,7 @@ parliamentFunkadelicDataset.versions[
   },
   {
     album: "TKF",
-    img: "../temp.gif",
+    img: "Albums/tkf.jpg",
     tracks: [
       "Butt-to-Buttresuscitation",
       "Let's Take It to the People",
@@ -273,7 +274,7 @@ parliamentFunkadelicDataset.versions[
   },
   {
     album: "HJ",
-    img: "../temp.gif",
+    img: "Albums/hj.jpg",
     tracks: [
       "Comin' Round the Mountain",
       "Smokey",
@@ -287,7 +288,7 @@ parliamentFunkadelicDataset.versions[
   },
   {
     album: "FVS",
-    img: "../temp.gif",
+    img: "Albums/fvs.jpg",
     tracks: [
       "Bop Gun (Endangered Species)",
       "Sir Nose d'Voidoffunk (Pay Attention - B3M)",
@@ -299,7 +300,7 @@ parliamentFunkadelicDataset.versions[
   },
   {
     album: "ONUG",
-    img: "../temp.gif",
+    img: "Albums/onug.jpg",
     tracks: [
       "One Nation Under a Groove",
       "Grooveallegiance",
@@ -311,7 +312,7 @@ parliamentFunkadelicDataset.versions[
   },
   {
     album: "MBA",
-    img: "../temp.gif",
+    img: "Albums/mba.jpg",
     tracks: [
       "Mr. Wiggles",
       "Rumpofsteelskin",
@@ -325,7 +326,7 @@ parliamentFunkadelicDataset.versions[
   },
   {
     album: "UJWY",
-    img: "../temp.gif",
+    img: "Albums/ujwy.jpg",
     tracks: [
       "Freak of the Week",
       "(Not Just) Knee Deep",
@@ -337,7 +338,7 @@ parliamentFunkadelicDataset.versions[
   },
   {
     album: "GHS",
-    img: "../temp.gif",
+    img: "Albums/ghs.jpg",
     tracks: [
       "Prologue",
       "(Gloryhallastoopid) Pin the Tale on the Funky",
@@ -351,7 +352,7 @@ parliamentFunkadelicDataset.versions[
   },
   {
     album: "TROM",
-    img: "../temp.gif",
+    img: "Albums/trom.jpg",
     tracks: [
       "Crush It",
       "Trombipulation",
@@ -365,7 +366,7 @@ parliamentFunkadelicDataset.versions[
   },
   {
     album: "ESWB",
-    img: "../temp.gif",
+    img: "Albums/eswb.jpg",
     tracks: [
       "The Electric Spanking of War Babies",
       "Electro-Cuties",
@@ -379,7 +380,7 @@ parliamentFunkadelicDataset.versions[
   },
   {
     album: "BWOTD",
-    img: "../temp.gif",
+    img: "Albums/bwotd.jpg",
     tracks: [
       "Nose Bleed",
       { name: "Sunshine of Your Love", opts: { cover: true } },
@@ -393,7 +394,7 @@ parliamentFunkadelicDataset.versions[
   },
   {
     album: "FYGSTG",
-    img: "../temp.gif",
+    img: "Albums/fygstg.jpg",
     tracks: [
       "Baby Like Fonkin' It Up",
       "Get Low",
@@ -432,7 +433,7 @@ parliamentFunkadelicDataset.versions[
   },
   {
     album: "MFD",
-    img: "../temp.gif",
+    img: "Albums/mfd.jpg",
     tracks: [
       "Medicated Creep",
       "Psychotropic",
