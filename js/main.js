@@ -543,11 +543,12 @@ function start() {
   preloadImages().then(() => {
     loading = false;
     const primaryActionButton = document.getElementById("start-button");
-    const tieButtonImage = document.createElement("img");
-    tieButtonImage.src = "assets/tie%20button.png";
-    tieButtonImage.alt = "Tie";
+    const primaryActionImage = primaryActionButton.querySelector("img");
+    primaryActionImage.src = "assets/tie%20button.png";
+    primaryActionImage.alt = "Tie";
+    primaryActionButton.querySelector(".sorter-primary-label").textContent =
+      "TIE!";
     primaryActionButton.dataset.action = "tie";
-    primaryActionButton.replaceChildren(tieButtonImage);
     primaryActionButton.disabled = false;
     document.getElementById("starting-line").style.display = "none";
     document.getElementById("sorting-buttons").style.display = "flex";
