@@ -532,6 +532,10 @@ function start() {
     .forEach((cb) => (cb.disabled = true));
 
   document.getElementById("start-buttons").style.display = "none";
+  document
+    .querySelector(".sorter-primary-action-group")
+    .classList.add("is-started");
+  document.querySelector(".sort-mode-controls").classList.add("is-started");
   document.getElementById("start-button").disabled = true;
   // document.getElementById("the-start-buttons").style.display = "none";
   document.querySelector(".progress").style.display = "block";
